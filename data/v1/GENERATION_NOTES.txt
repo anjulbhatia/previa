@@ -1,0 +1,5 @@
+# Reproducibility note
+# The dataset was generated using NumPy's default_rng with seed 20261121.
+# See DATA_DICTIONARY.md for scope, table relationships, and limitations.
+# This package ships the generated CSVs; regenerate only after reviewing
+# clinical assumptions and versioning the generator.
