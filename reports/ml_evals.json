@@ -1,0 +1,2867 @@
+{
+  "generated_at_utc": "2026-11-27T06:05:13.609430+00:00",
+  "dataset": "PreventIQ Synthetic Population v1 (synthetic)",
+  "target": "screening_completed_after_invitation_simulated",
+  "split": {
+    "train": 40165,
+    "validation": 8607,
+    "test": 8607,
+    "stratified": true,
+    "random_seed": 20261121
+  },
+  "feature_count": 51,
+  "leakage_columns_checked": [
+    "person_id",
+    "outcome_record_id",
+    "assessment_id",
+    "family_history_id",
+    "exposure_profile_id",
+    "latest_assessment_id",
+    "outreach_invited_simulated",
+    "outreach_accepted_simulated",
+    "screening_completed_after_invitation_simulated",
+    "days_invitation_to_action_simulated",
+    "followup_completed_simulated",
+    "outcome_source"
+  ],
+  "dataset_gates": [
+    {
+      "name": "leakage_columns_absent",
+      "status": "pass",
+      "detail": "No identifier, target or post-invitation columns are used as features.",
+      "value": [],
+      "threshold": []
+    },
+    {
+      "name": "invited_only_population",
+      "status": "pass",
+      "detail": "Engagement training rows are invited people only.",
+      "value": 57379,
+      "threshold": ">0"
+    },
+    {
+      "name": "single_row_per_person",
+      "status": "pass",
+      "detail": "Feature index has one row per person.",
+      "value": true,
+      "threshold": true
+    },
+    {
+      "name": "train_validation_test_sizes",
+      "status": "pass",
+      "detail": "Stratified 70/15/15 split sizes are within one percentage point.",
+      "value": {
+        "train": 40165,
+        "validation": 8607,
+        "test": 8607
+      },
+      "threshold": "70/15/15"
+    }
+  ],
+  "artifact_gates": [
+    {
+      "name": "model_artifact_present",
+      "status": "pass",
+      "detail": "At least one saved model artifact was found.",
+      "value": [
+        "ebm",
+        "logistic_regression"
+      ],
+      "threshold": ">0"
+    },
+    {
+      "name": "active_model_artifact_present",
+      "status": "pass",
+      "detail": "The active model named in the comparison report has a saved artifact.",
+      "value": "logistic_regression",
+      "threshold": [
+        "ebm",
+        "logistic_regression"
+      ]
+    }
+  ],
+  "models": {
+    "ebm": {
+      "model": "ebm",
+      "active_model": false,
+      "metadata": {
+        "model_name": "ebm",
+        "model_version": "0.1.0",
+        "training_date_utc": "2026-11-21T07:45:09.583676+00:00",
+        "target": "screening_completed_after_invitation_simulated",
+        "target_definition": "Simulated completion of screening after an invitation, among people who were invited. Not a real clinical or behavioural outcome.",
+        "feature_set_version": "v1",
+        "training_rows": 40165,
+        "metrics": {
+          "validation": {
+            "n": 8607,
+            "positive_rate": 0.5640757522946439,
+            "threshold": 0.5,
+            "roc_auc": 0.6869305817535831,
+            "pr_auc": 0.6946816262140497,
+            "brier_score": 0.21565285263872996,
+            "precision": 0.648290188558645,
+            "recall": 0.8356333676622039,
+            "f1": 0.7301358769009269,
+            "accuracy": 0.6515626815382828,
+            "confusion_matrix": [
+              [
+                1551,
+                2201
+              ],
+              [
+                798,
+                4057
+              ]
+            ],
+            "calibration_error": 0.016516803710882405,
+            "top_k": [
+              {
+                "k": 861,
+                "fraction": 0.1,
+                "precision_at_k": 0.7166085946573751,
+                "recall_at_k": 0.1270854788877446
+              },
+              {
+                "k": 1722,
+                "fraction": 0.2,
+                "precision_at_k": 0.727061556329849,
+                "recall_at_k": 0.25787847579814627
+              }
+            ],
+            "deciles": [
+              {
+                "decile": 1,
+                "n": 861,
+                "mean_predicted": 0.19782222190077933,
+                "actual_rate": 0.1672473867595819
+              },
+              {
+                "decile": 2,
+                "n": 861,
+                "mean_predicted": 0.4483736016361494,
+                "actual_rate": 0.44018583042973286
+              },
+              {
+                "decile": 3,
+                "n": 860,
+                "mean_predicted": 0.49245698493593787,
+                "actual_rate": 0.45813953488372094
+              },
+              {
+                "decile": 4,
+                "n": 861,
+                "mean_predicted": 0.5194273007031368,
+                "actual_rate": 0.4994192799070848
+              },
+              {
+                "decile": 5,
+                "n": 861,
+                "mean_predicted": 0.5427206119544326,
+                "actual_rate": 0.554006968641115
+              },
+              {
+                "decile": 6,
+                "n": 860,
+                "mean_predicted": 0.6262214169214662,
+                "actual_rate": 0.6290697674418605
+              },
+              {
+                "decile": 7,
+                "n": 861,
+                "mean_predicted": 0.6862925595919569,
+                "actual_rate": 0.7166085946573751
+              },
+              {
+                "decile": 8,
+                "n": 860,
+                "mean_predicted": 0.6957827862612251,
+                "actual_rate": 0.7220930232558139
+              },
+              {
+                "decile": 9,
+                "n": 861,
+                "mean_predicted": 0.7037921014628862,
+                "actual_rate": 0.7375145180023229
+              },
+              {
+                "decile": 10,
+                "n": 861,
+                "mean_predicted": 0.7163862485774436,
+                "actual_rate": 0.7166085946573751
+              }
+            ],
+            "calibration_curve": [
+              {
+                "mean_predicted": 0.19782222190077928,
+                "actual_rate": 0.1672473867595819
+              },
+              {
+                "mean_predicted": 0.4483736016361495,
+                "actual_rate": 0.44018583042973286
+              },
+              {
+                "mean_predicted": 0.49245698493593865,
+                "actual_rate": 0.45813953488372094
+              },
+              {
+                "mean_predicted": 0.5194273007031374,
+                "actual_rate": 0.4994192799070848
+              },
+              {
+                "mean_predicted": 0.5427206119544332,
+                "actual_rate": 0.554006968641115
+              },
+              {
+                "mean_predicted": 0.6262214169214657,
+                "actual_rate": 0.6290697674418605
+              },
+              {
+                "mean_predicted": 0.6862925595919569,
+                "actual_rate": 0.7166085946573751
+              },
+              {
+                "mean_predicted": 0.6957827862612254,
+                "actual_rate": 0.7220930232558139
+              },
+              {
+                "mean_predicted": 0.7037921014628856,
+                "actual_rate": 0.7375145180023229
+              },
+              {
+                "mean_predicted": 0.7163862485774437,
+                "actual_rate": 0.7166085946573751
+              }
+            ]
+          },
+          "test": {
+            "n": 8607,
+            "positive_rate": 0.5641919367956315,
+            "threshold": 0.5,
+            "roc_auc": 0.676843066999816,
+            "pr_auc": 0.6860616108856056,
+            "brier_score": 0.21748759385887254,
+            "precision": 0.6460205391527599,
+            "recall": 0.8290774299835255,
+            "f1": 0.7261904761904762,
+            "accuracy": 0.6472638550017428,
+            "confusion_matrix": [
+              [
+                1545,
+                2206
+              ],
+              [
+                830,
+                4026
+              ]
+            ],
+            "calibration_error": 0.012515389506107064,
+            "top_k": [
+              {
+                "k": 861,
+                "fraction": 0.1,
+                "precision_at_k": 0.7177700348432056,
+                "recall_at_k": 0.1272652388797364
+              },
+              {
+                "k": 1722,
+                "fraction": 0.2,
+                "precision_at_k": 0.7137049941927991,
+                "recall_at_k": 0.25308896210873144
+              }
+            ],
+            "deciles": [
+              {
+                "decile": 1,
+                "n": 861,
+                "mean_predicted": 0.19994965935977763,
+                "actual_rate": 0.1800232288037166
+              },
+              {
+                "decile": 2,
+                "n": 861,
+                "mean_predicted": 0.45111322789488684,
+                "actual_rate": 0.4250871080139373
+              },
+              {
+                "decile": 3,
+                "n": 860,
+                "mean_predicted": 0.49247129642034837,
+                "actual_rate": 0.47093023255813954
+              },
+              {
+                "decile": 4,
+                "n": 861,
+                "mean_predicted": 0.5195419039992036,
+                "actual_rate": 0.5331010452961672
+              },
+              {
+                "decile": 5,
+                "n": 861,
+                "mean_predicted": 0.5441911379237043,
+                "actual_rate": 0.5342624854819977
+              },
+              {
+                "decile": 6,
+                "n": 860,
+                "mean_predicted": 0.6349964156131775,
+                "actual_rate": 0.6767441860465117
+              },
+              {
+                "decile": 7,
+                "n": 861,
+                "mean_predicted": 0.6865256048972069,
+                "actual_rate": 0.7142857142857143
+              },
+              {
+                "decile": 8,
+                "n": 860,
+                "mean_predicted": 0.695742819213242,
+                "actual_rate": 0.6802325581395349
+              },
+              {
+                "decile": 9,
+                "n": 861,
+                "mean_predicted": 0.7039055797306273,
+                "actual_rate": 0.7096399535423926
+              },
+              {
+                "decile": 10,
+                "n": 861,
+                "mean_predicted": 0.7166541630642693,
+                "actual_rate": 0.7177700348432056
+              }
+            ],
+            "calibration_curve": [
+              {
+                "mean_predicted": 0.19994965935977774,
+                "actual_rate": 0.1800232288037166
+              },
+              {
+                "mean_predicted": 0.45111322789488695,
+                "actual_rate": 0.4250871080139373
+              },
+              {
+                "mean_predicted": 0.4924712964203491,
+                "actual_rate": 0.47093023255813954
+              },
+              {
+                "mean_predicted": 0.519541903999204,
+                "actual_rate": 0.5331010452961672
+              },
+              {
+                "mean_predicted": 0.5441911379237037,
+                "actual_rate": 0.5342624854819977
+              },
+              {
+                "mean_predicted": 0.6349964156131781,
+                "actual_rate": 0.6767441860465117
+              },
+              {
+                "mean_predicted": 0.6865256048972069,
+                "actual_rate": 0.7142857142857143
+              },
+              {
+                "mean_predicted": 0.6957428192132425,
+                "actual_rate": 0.6802325581395349
+              },
+              {
+                "mean_predicted": 0.7039055797306261,
+                "actual_rate": 0.7096399535423926
+              },
+              {
+                "mean_predicted": 0.7166541630642691,
+                "actual_rate": 0.7177700348432056
+              }
+            ]
+          }
+        },
+        "active_model": false,
+        "synthetic_data_warning": "All data and outcomes are synthetic. Metrics describe simulation behaviour only and must not be read as clinical validity."
+      },
+      "validation": {
+        "overall": {
+          "n": 8607,
+          "positive_rate": 0.5640757522946439,
+          "threshold": 0.5,
+          "roc_auc": 0.6869305817535831,
+          "pr_auc": 0.6946816262140497,
+          "brier_score": 0.21565285263872996,
+          "precision": 0.648290188558645,
+          "recall": 0.8356333676622039,
+          "f1": 0.7301358769009269,
+          "accuracy": 0.6515626815382828,
+          "confusion_matrix": [
+            [
+              1551,
+              2201
+            ],
+            [
+              798,
+              4057
+            ]
+          ],
+          "calibration_error": 0.016516803710882405,
+          "top_k": [
+            {
+              "k": 861,
+              "fraction": 0.1,
+              "precision_at_k": 0.7166085946573751,
+              "recall_at_k": 0.1270854788877446
+            },
+            {
+              "k": 1722,
+              "fraction": 0.2,
+              "precision_at_k": 0.727061556329849,
+              "recall_at_k": 0.25787847579814627
+            }
+          ],
+          "deciles": [
+            {
+              "decile": 1,
+              "n": 861,
+              "mean_predicted": 0.19782222190077933,
+              "actual_rate": 0.1672473867595819
+            },
+            {
+              "decile": 2,
+              "n": 861,
+              "mean_predicted": 0.4483736016361494,
+              "actual_rate": 0.44018583042973286
+            },
+            {
+              "decile": 3,
+              "n": 860,
+              "mean_predicted": 0.49245698493593787,
+              "actual_rate": 0.45813953488372094
+            },
+            {
+              "decile": 4,
+              "n": 861,
+              "mean_predicted": 0.5194273007031368,
+              "actual_rate": 0.4994192799070848
+            },
+            {
+              "decile": 5,
+              "n": 861,
+              "mean_predicted": 0.5427206119544326,
+              "actual_rate": 0.554006968641115
+            },
+            {
+              "decile": 6,
+              "n": 860,
+              "mean_predicted": 0.6262214169214662,
+              "actual_rate": 0.6290697674418605
+            },
+            {
+              "decile": 7,
+              "n": 861,
+              "mean_predicted": 0.6862925595919569,
+              "actual_rate": 0.7166085946573751
+            },
+            {
+              "decile": 8,
+              "n": 860,
+              "mean_predicted": 0.6957827862612251,
+              "actual_rate": 0.7220930232558139
+            },
+            {
+              "decile": 9,
+              "n": 861,
+              "mean_predicted": 0.7037921014628862,
+              "actual_rate": 0.7375145180023229
+            },
+            {
+              "decile": 10,
+              "n": 861,
+              "mean_predicted": 0.7163862485774436,
+              "actual_rate": 0.7166085946573751
+            }
+          ],
+          "calibration_curve": [
+            {
+              "mean_predicted": 0.19782222190077928,
+              "actual_rate": 0.1672473867595819
+            },
+            {
+              "mean_predicted": 0.4483736016361495,
+              "actual_rate": 0.44018583042973286
+            },
+            {
+              "mean_predicted": 0.49245698493593865,
+              "actual_rate": 0.45813953488372094
+            },
+            {
+              "mean_predicted": 0.5194273007031374,
+              "actual_rate": 0.4994192799070848
+            },
+            {
+              "mean_predicted": 0.5427206119544332,
+              "actual_rate": 0.554006968641115
+            },
+            {
+              "mean_predicted": 0.6262214169214657,
+              "actual_rate": 0.6290697674418605
+            },
+            {
+              "mean_predicted": 0.6862925595919569,
+              "actual_rate": 0.7166085946573751
+            },
+            {
+              "mean_predicted": 0.6957827862612254,
+              "actual_rate": 0.7220930232558139
+            },
+            {
+              "mean_predicted": 0.7037921014628856,
+              "actual_rate": 0.7375145180023229
+            },
+            {
+              "mean_predicted": 0.7163862485774437,
+              "actual_rate": 0.7166085946573751
+            }
+          ]
+        },
+        "subgroups": {
+          "age_band": {
+            "groups": [
+              {
+                "group": "0_4",
+                "n": 299,
+                "positive_rate": 0.5451505016722408,
+                "roc_auc": 0.6980783110790328,
+                "average_precision": 0.6895553116597894,
+                "brier_score": 0.2200973521813984,
+                "calibration_error": 0.040685549613121944
+              },
+              {
+                "group": "12_17",
+                "n": 985,
+                "positive_rate": 0.5705583756345177,
+                "roc_auc": 0.6959356570169019,
+                "average_precision": 0.7170938536815551,
+                "brier_score": 0.21540379964458986,
+                "calibration_error": 0.04026099455354451
+              },
+              {
+                "group": "18_39",
+                "n": 3460,
+                "positive_rate": 0.5586705202312139,
+                "roc_auc": 0.6882681825434979,
+                "average_precision": 0.6919481525753464,
+                "brier_score": 0.2158886584572918,
+                "calibration_error": 0.020463643908498926
+              },
+              {
+                "group": "40_59",
+                "n": 2173,
+                "positive_rate": 0.563276576161988,
+                "roc_auc": 0.6898644600095043,
+                "average_precision": 0.7003834941591914,
+                "brier_score": 0.21494866367885707,
+                "calibration_error": 0.022893446112590754
+              },
+              {
+                "group": "5_11",
+                "n": 888,
+                "positive_rate": 0.5698198198198198,
+                "roc_auc": 0.6868416695983279,
+                "average_precision": 0.6953856020464895,
+                "brier_score": 0.21290005711105817,
+                "calibration_error": 0.029624725173062375
+              },
+              {
+                "group": "60_plus",
+                "n": 802,
+                "positive_rate": 0.5822942643391521,
+                "roc_auc": 0.6613634184537698,
+                "average_precision": 0.6852708709297906,
+                "brier_score": 0.21824039471120202,
+                "calibration_error": 0.03387669727199505
+              }
+            ],
+            "suppressed_cells": 0
+          },
+          "sex": {
+            "groups": [
+              {
+                "group": "female",
+                "n": 4194,
+                "positive_rate": 0.5593705293276109,
+                "roc_auc": 0.6807202459376372,
+                "average_precision": 0.688573175930036,
+                "brier_score": 0.21779887105012516,
+                "calibration_error": 0.013767521006658859
+              },
+              {
+                "group": "male",
+                "n": 4413,
+                "positive_rate": 0.5685474733741219,
+                "roc_auc": 0.6923472557616112,
+                "average_precision": 0.7006323437444146,
+                "brier_score": 0.21361333276168679,
+                "calibration_error": 0.023650971259036882
+              }
+            ],
+            "suppressed_cells": 0
+          },
+          "preferred_language": {
+            "groups": [
+              {
+                "group": "Arabic",
+                "n": 2955,
+                "positive_rate": 0.5685279187817259,
+                "roc_auc": 0.6823641456582632,
+                "average_precision": 0.6904295379363256,
+                "brier_score": 0.2152592394592239,
+                "calibration_error": 0.01659856922903536
+              },
+              {
+                "group": "Bengali",
+                "n": 333,
+                "positive_rate": 0.5525525525525525,
+                "roc_auc": 0.6405748468047856,
+                "average_precision": 0.6429190979234988,
+                "brier_score": 0.2274599519164205,
+                "calibration_error": 0.03909256800701804
+              },
+              {
+                "group": "English",
+                "n": 2552,
+                "positive_rate": 0.5662225705329154,
+                "roc_auc": 0.6954229611500268,
+                "average_precision": 0.7121857913010761,
+                "brier_score": 0.21333488654795413,
+                "calibration_error": 0.027908640941455735
+              },
+              {
+                "group": "Hindi",
+                "n": 659,
+                "positive_rate": 0.5842185128983308,
+                "roc_auc": 0.6905488671912029,
+                "average_precision": 0.7136345501981098,
+                "brier_score": 0.21295079169421682,
+                "calibration_error": 0.043643266318697214
+              },
+              {
+                "group": "Malayalam",
+                "n": 749,
+                "positive_rate": 0.5527369826435247,
+                "roc_auc": 0.6977864301680006,
+                "average_precision": 0.6954229509845331,
+                "brier_score": 0.21706967297503207,
+                "calibration_error": 0.05226971919317041
+              },
+              {
+                "group": "Other",
+                "n": 207,
+                "positive_rate": 0.5072463768115942,
+                "roc_auc": 0.6759103641456582,
+                "average_precision": 0.6651554063125475,
+                "brier_score": 0.22289454340929055,
+                "calibration_error": 0.051959738117818455
+              },
+              {
+                "group": "Tagalog",
+                "n": 512,
+                "positive_rate": 0.546875,
+                "roc_auc": 0.6962592364532019,
+                "average_precision": 0.6901180201739183,
+                "brier_score": 0.21580828441146155,
+                "calibration_error": 0.04312172876797574
+              },
+              {
+                "group": "Urdu",
+                "n": 640,
+                "positive_rate": 0.565625,
+                "roc_auc": 0.6758913311339878,
+                "average_precision": 0.7085704730852904,
+                "brier_score": 0.21922732298721231,
+                "calibration_error": 0.04096445159781852
+              }
+            ],
+            "suppressed_cells": 0
+          },
+          "nationality_group_simulated": {
+            "groups": [
+              {
+                "group": "African",
+                "n": 645,
+                "positive_rate": 0.5705426356589147,
+                "roc_auc": 0.6751196829383143,
+                "average_precision": 0.7010208446293793,
+                "brier_score": 0.21724296460222156,
+                "calibration_error": 0.04565321170181344
+              },
+              {
+                "group": "European_North_American",
+                "n": 509,
+                "positive_rate": 0.5854616895874263,
+                "roc_auc": 0.7332294284169345,
+                "average_precision": 0.7677287861947042,
+                "brier_score": 0.2046811163199839,
+                "calibration_error": 0.06429567203415985
+              },
+              {
+                "group": "MENA_non_UAE",
+                "n": 1768,
+                "positive_rate": 0.5593891402714932,
+                "roc_auc": 0.6810642354733908,
+                "average_precision": 0.6813286204438016,
+                "brier_score": 0.2161063029678908,
+                "calibration_error": 0.014203476599780832
+              },
+              {
+                "group": "Other",
+                "n": 446,
+                "positive_rate": 0.5650224215246636,
+                "roc_auc": 0.6646416298478154,
+                "average_precision": 0.6964227275036106,
+                "brier_score": 0.22153310649466681,
+                "calibration_error": 0.04402534894653874
+              },
+              {
+                "group": "South_Asian",
+                "n": 2874,
+                "positive_rate": 0.5608907446068198,
+                "roc_auc": 0.6872446351256228,
+                "average_precision": 0.6927952061854378,
+                "brier_score": 0.21658209127453076,
+                "calibration_error": 0.02279054753771526
+              },
+              {
+                "group": "Southeast_Asian",
+                "n": 824,
+                "positive_rate": 0.5388349514563107,
+                "roc_auc": 0.6962422949265055,
+                "average_precision": 0.6881692582546058,
+                "brier_score": 0.21609171893047374,
+                "calibration_error": 0.03501292319271631
+              },
+              {
+                "group": "UAE",
+                "n": 1541,
+                "positive_rate": 0.5788449059052563,
+                "roc_auc": 0.6812878730299115,
+                "average_precision": 0.6976154939422604,
+                "brier_score": 0.21442147074670992,
+                "calibration_error": 0.021493747928135812
+              }
+            ],
+            "suppressed_cells": 0
+          },
+          "settlement_type_simulated": {
+            "groups": [
+              {
+                "group": "remote",
+                "n": 563,
+                "positive_rate": 0.46003552397868563,
+                "roc_auc": 0.6616668360089414,
+                "average_precision": 0.5608712341411388,
+                "brier_score": 0.2236434907448004,
+                "calibration_error": 0.02887319125274252
+              },
+              {
+                "group": "suburban",
+                "n": 2528,
+                "positive_rate": 0.586629746835443,
+                "roc_auc": 0.6679735567693832,
+                "average_precision": 0.691891935061239,
+                "brier_score": 0.2154400364414436,
+                "calibration_error": 0.021048338719491452
+              },
+              {
+                "group": "urban",
+                "n": 5516,
+                "positive_rate": 0.5643582306018854,
+                "roc_auc": 0.6914658154980543,
+                "average_precision": 0.7006976963390088,
+                "brier_score": 0.21493480878322277,
+                "calibration_error": 0.023206985180191
+              }
+            ],
+            "suppressed_cells": 0
+          }
+        }
+      },
+      "test": {
+        "overall": {
+          "n": 8607,
+          "positive_rate": 0.5641919367956315,
+          "threshold": 0.5,
+          "roc_auc": 0.676843066999816,
+          "pr_auc": 0.6860616108856056,
+          "brier_score": 0.21748759385887254,
+          "precision": 0.6460205391527599,
+          "recall": 0.8290774299835255,
+          "f1": 0.7261904761904762,
+          "accuracy": 0.6472638550017428,
+          "confusion_matrix": [
+            [
+              1545,
+              2206
+            ],
+            [
+              830,
+              4026
+            ]
+          ],
+          "calibration_error": 0.012515389506107064,
+          "top_k": [
+            {
+              "k": 861,
+              "fraction": 0.1,
+              "precision_at_k": 0.7177700348432056,
+              "recall_at_k": 0.1272652388797364
+            },
+            {
+              "k": 1722,
+              "fraction": 0.2,
+              "precision_at_k": 0.7137049941927991,
+              "recall_at_k": 0.25308896210873144
+            }
+          ],
+          "deciles": [
+            {
+              "decile": 1,
+              "n": 861,
+              "mean_predicted": 0.19994965935977763,
+              "actual_rate": 0.1800232288037166
+            },
+            {
+              "decile": 2,
+              "n": 861,
+              "mean_predicted": 0.45111322789488684,
+              "actual_rate": 0.4250871080139373
+            },
+            {
+              "decile": 3,
+              "n": 860,
+              "mean_predicted": 0.49247129642034837,
+              "actual_rate": 0.47093023255813954
+            },
+            {
+              "decile": 4,
+              "n": 861,
+              "mean_predicted": 0.5195419039992036,
+              "actual_rate": 0.5331010452961672
+            },
+            {
+              "decile": 5,
+              "n": 861,
+              "mean_predicted": 0.5441911379237043,
+              "actual_rate": 0.5342624854819977
+            },
+            {
+              "decile": 6,
+              "n": 860,
+              "mean_predicted": 0.6349964156131775,
+              "actual_rate": 0.6767441860465117
+            },
+            {
+              "decile": 7,
+              "n": 861,
+              "mean_predicted": 0.6865256048972069,
+              "actual_rate": 0.7142857142857143
+            },
+            {
+              "decile": 8,
+              "n": 860,
+              "mean_predicted": 0.695742819213242,
+              "actual_rate": 0.6802325581395349
+            },
+            {
+              "decile": 9,
+              "n": 861,
+              "mean_predicted": 0.7039055797306273,
+              "actual_rate": 0.7096399535423926
+            },
+            {
+              "decile": 10,
+              "n": 861,
+              "mean_predicted": 0.7166541630642693,
+              "actual_rate": 0.7177700348432056
+            }
+          ],
+          "calibration_curve": [
+            {
+              "mean_predicted": 0.19994965935977774,
+              "actual_rate": 0.1800232288037166
+            },
+            {
+              "mean_predicted": 0.45111322789488695,
+              "actual_rate": 0.4250871080139373
+            },
+            {
+              "mean_predicted": 0.4924712964203491,
+              "actual_rate": 0.47093023255813954
+            },
+            {
+              "mean_predicted": 0.519541903999204,
+              "actual_rate": 0.5331010452961672
+            },
+            {
+              "mean_predicted": 0.5441911379237037,
+              "actual_rate": 0.5342624854819977
+            },
+            {
+              "mean_predicted": 0.6349964156131781,
+              "actual_rate": 0.6767441860465117
+            },
+            {
+              "mean_predicted": 0.6865256048972069,
+              "actual_rate": 0.7142857142857143
+            },
+            {
+              "mean_predicted": 0.6957428192132425,
+              "actual_rate": 0.6802325581395349
+            },
+            {
+              "mean_predicted": 0.7039055797306261,
+              "actual_rate": 0.7096399535423926
+            },
+            {
+              "mean_predicted": 0.7166541630642691,
+              "actual_rate": 0.7177700348432056
+            }
+          ]
+        },
+        "subgroups": {
+          "age_band": {
+            "groups": [
+              {
+                "group": "0_4",
+                "n": 316,
+                "positive_rate": 0.560126582278481,
+                "roc_auc": 0.6873552005852945,
+                "average_precision": 0.717937673418982,
+                "brier_score": 0.21868392213512902,
+                "calibration_error": 0.07364453714273839
+              },
+              {
+                "group": "12_17",
+                "n": 926,
+                "positive_rate": 0.5464362850971922,
+                "roc_auc": 0.6694005270092227,
+                "average_precision": 0.6680507878024688,
+                "brier_score": 0.21926245445497297,
+                "calibration_error": 0.019488366473530964
+              },
+              {
+                "group": "18_39",
+                "n": 3480,
+                "positive_rate": 0.5623563218390805,
+                "roc_auc": 0.6768077688691637,
+                "average_precision": 0.6868567342311096,
+                "brier_score": 0.21748045537900196,
+                "calibration_error": 0.010699487087371423
+              },
+              {
+                "group": "40_59",
+                "n": 2161,
+                "positive_rate": 0.5664044423877834,
+                "roc_auc": 0.683983963560522,
+                "average_precision": 0.704536050929964,
+                "brier_score": 0.21679023011500528,
+                "calibration_error": 0.024840243223757805
+              },
+              {
+                "group": "5_11",
+                "n": 855,
+                "positive_rate": 0.5766081871345029,
+                "roc_auc": 0.6619692266314031,
+                "average_precision": 0.6845911919990282,
+                "brier_score": 0.21772370837300783,
+                "calibration_error": 0.03276868532675006
+              },
+              {
+                "group": "60_plus",
+                "n": 869,
+                "positive_rate": 0.5742232451093211,
+                "roc_auc": 0.6736770838975248,
+                "average_precision": 0.6747384266718128,
+                "brier_score": 0.21669174392052373,
+                "calibration_error": 0.03597528527731096
+              }
+            ],
+            "suppressed_cells": 0
+          },
+          "sex": {
+            "groups": [
+              {
+                "group": "female",
+                "n": 4212,
+                "positive_rate": 0.5614909781576448,
+                "roc_auc": 0.6824398401613496,
+                "average_precision": 0.6895996710639581,
+                "brier_score": 0.21668444130333614,
+                "calibration_error": 0.021009863771500742
+              },
+              {
+                "group": "male",
+                "n": 4395,
+                "positive_rate": 0.5667804323094425,
+                "roc_auc": 0.67142595697452,
+                "average_precision": 0.6835659595400468,
+                "brier_score": 0.2182573045673866,
+                "calibration_error": 0.010619553764240458
+              }
+            ],
+            "suppressed_cells": 0
+          },
+          "preferred_language": {
+            "groups": [
+              {
+                "group": "Arabic",
+                "n": 2848,
+                "positive_rate": 0.5632022471910112,
+                "roc_auc": 0.6822849427877252,
+                "average_precision": 0.690480693899847,
+                "brier_score": 0.21635144471383516,
+                "calibration_error": 0.018642075398350784
+              },
+              {
+                "group": "Bengali",
+                "n": 358,
+                "positive_rate": 0.5586592178770949,
+                "roc_auc": 0.700126582278481,
+                "average_precision": 0.7202402418037599,
+                "brier_score": 0.21584249542222347,
+                "calibration_error": 0.06689646560142273
+              },
+              {
+                "group": "English",
+                "n": 2577,
+                "positive_rate": 0.5587892898719441,
+                "roc_auc": 0.6700466627577446,
+                "average_precision": 0.6754251848580882,
+                "brier_score": 0.22054011759065448,
+                "calibration_error": 0.02093806617543128
+              },
+              {
+                "group": "Hindi",
+                "n": 654,
+                "positive_rate": 0.5519877675840978,
+                "roc_auc": 0.6533898064723511,
+                "average_precision": 0.650869686684243,
+                "brier_score": 0.2243079179670257,
+                "calibration_error": 0.020324313990446242
+              },
+              {
+                "group": "Malayalam",
+                "n": 745,
+                "positive_rate": 0.5516778523489932,
+                "roc_auc": 0.6591852790768826,
+                "average_precision": 0.6676637862883881,
+                "brier_score": 0.22399849859307958,
+                "calibration_error": 0.032218287388156644
+              },
+              {
+                "group": "Other",
+                "n": 238,
+                "positive_rate": 0.6050420168067226,
+                "roc_auc": 0.7067819148936171,
+                "average_precision": 0.7580556844297286,
+                "brier_score": 0.20901522374634823,
+                "calibration_error": 0.06931055418497532
+              },
+              {
+                "group": "Tagalog",
+                "n": 541,
+                "positive_rate": 0.5988909426987061,
+                "roc_auc": 0.6992091938328496,
+                "average_precision": 0.7356608974789973,
+                "brier_score": 0.20837142714769344,
+                "calibration_error": 0.05499134463201459
+              },
+              {
+                "group": "Urdu",
+                "n": 646,
+                "positive_rate": 0.5758513931888545,
+                "roc_auc": 0.6986205949297544,
+                "average_precision": 0.7073829192678247,
+                "brier_score": 0.20757350505453356,
+                "calibration_error": 0.04861387773774399
+              }
+            ],
+            "suppressed_cells": 0
+          },
+          "nationality_group_simulated": {
+            "groups": [
+              {
+                "group": "African",
+                "n": 625,
+                "positive_rate": 0.5632,
+                "roc_auc": 0.6587995337995338,
+                "average_precision": 0.6755644101198856,
+                "brier_score": 0.22309417992083191,
+                "calibration_error": 0.01962255945040136
+              },
+              {
+                "group": "European_North_American",
+                "n": 518,
+                "positive_rate": 0.6138996138996139,
+                "roc_auc": 0.6904716981132075,
+                "average_precision": 0.731652966889593,
+                "brier_score": 0.20577852717862935,
+                "calibration_error": 0.06084362844514454
+              },
+              {
+                "group": "MENA_non_UAE",
+                "n": 1695,
+                "positive_rate": 0.552212389380531,
+                "roc_auc": 0.6803570825309956,
+                "average_precision": 0.6820186074458954,
+                "brier_score": 0.21903632384453797,
+                "calibration_error": 0.026450726536102316
+              },
+              {
+                "group": "Other",
+                "n": 425,
+                "positive_rate": 0.56,
+                "roc_auc": 0.6653709612187122,
+                "average_precision": 0.6947494773918645,
+                "brier_score": 0.22103901202586598,
+                "calibration_error": 0.03582518301823612
+              },
+              {
+                "group": "South_Asian",
+                "n": 2899,
+                "positive_rate": 0.5619179027250776,
+                "roc_auc": 0.6749032061600035,
+                "average_precision": 0.6824130526949083,
+                "brier_score": 0.21791519750760377,
+                "calibration_error": 0.01040445453472716
+              },
+              {
+                "group": "Southeast_Asian",
+                "n": 874,
+                "positive_rate": 0.5709382151029748,
+                "roc_auc": 0.7016379425517703,
+                "average_precision": 0.7237588696149481,
+                "brier_score": 0.2132757399092276,
+                "calibration_error": 0.039440840484462746
+              },
+              {
+                "group": "UAE",
+                "n": 1571,
+                "positive_rate": 0.5626989178866963,
+                "roc_auc": 0.6722239786072306,
+                "average_precision": 0.6815857139392523,
+                "brier_score": 0.21804027850513857,
+                "calibration_error": 0.020863235949570808
+              }
+            ],
+            "suppressed_cells": 0
+          },
+          "settlement_type_simulated": {
+            "groups": [
+              {
+                "group": "remote",
+                "n": 537,
+                "positive_rate": 0.44692737430167595,
+                "roc_auc": 0.7040965207631874,
+                "average_precision": 0.6233856897864223,
+                "brier_score": 0.21552875273856562,
+                "calibration_error": 0.04808086496319181
+              },
+              {
+                "group": "suburban",
+                "n": 2503,
+                "positive_rate": 0.5725129844186976,
+                "roc_auc": 0.6576660949188358,
+                "average_precision": 0.6948623672381158,
+                "brier_score": 0.22226110903939303,
+                "calibration_error": 0.02284362905840669
+              },
+              {
+                "group": "urban",
+                "n": 5567,
+                "positive_rate": 0.5717621699299443,
+                "roc_auc": 0.6764463635462725,
+                "average_precision": 0.685902110391263,
+                "brier_score": 0.21553030792116137,
+                "calibration_error": 0.023551621432089696
+              }
+            ],
+            "suppressed_cells": 0
+          }
+        }
+      },
+      "operational": {
+        "capacity_table": [
+          {
+            "threshold": 0.3,
+            "coverage": 0.9258,
+            "precision": 0.5976,
+            "recall": 0.9806
+          },
+          {
+            "threshold": 0.4,
+            "coverage": 0.8925,
+            "precision": 0.6088,
+            "recall": 0.9631
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.7241,
+            "precision": 0.646,
+            "recall": 0.8291
+          },
+          {
+            "threshold": 0.6,
+            "coverage": 0.4678,
+            "precision": 0.7079,
+            "recall": 0.5869
+          },
+          {
+            "threshold": 0.7,
+            "coverage": 0.1987,
+            "precision": 0.7129,
+            "recall": 0.251
+          }
+        ],
+        "top_k": [
+          {
+            "k": 861,
+            "fraction": 0.1,
+            "precision_at_k": 0.7177700348432056,
+            "recall_at_k": 0.1272652388797364
+          },
+          {
+            "k": 1722,
+            "fraction": 0.2,
+            "precision_at_k": 0.7137049941927991,
+            "recall_at_k": 0.25308896210873144
+          }
+        ],
+        "deciles": [
+          {
+            "decile": 1,
+            "n": 861,
+            "mean_predicted": 0.19994965935977763,
+            "actual_rate": 0.1800232288037166
+          },
+          {
+            "decile": 2,
+            "n": 861,
+            "mean_predicted": 0.45111322789488684,
+            "actual_rate": 0.4250871080139373
+          },
+          {
+            "decile": 3,
+            "n": 860,
+            "mean_predicted": 0.49247129642034837,
+            "actual_rate": 0.47093023255813954
+          },
+          {
+            "decile": 4,
+            "n": 861,
+            "mean_predicted": 0.5195419039992036,
+            "actual_rate": 0.5331010452961672
+          },
+          {
+            "decile": 5,
+            "n": 861,
+            "mean_predicted": 0.5441911379237043,
+            "actual_rate": 0.5342624854819977
+          },
+          {
+            "decile": 6,
+            "n": 860,
+            "mean_predicted": 0.6349964156131775,
+            "actual_rate": 0.6767441860465117
+          },
+          {
+            "decile": 7,
+            "n": 861,
+            "mean_predicted": 0.6865256048972069,
+            "actual_rate": 0.7142857142857143
+          },
+          {
+            "decile": 8,
+            "n": 860,
+            "mean_predicted": 0.695742819213242,
+            "actual_rate": 0.6802325581395349
+          },
+          {
+            "decile": 9,
+            "n": 861,
+            "mean_predicted": 0.7039055797306273,
+            "actual_rate": 0.7096399535423926
+          },
+          {
+            "decile": 10,
+            "n": 861,
+            "mean_predicted": 0.7166541630642693,
+            "actual_rate": 0.7177700348432056
+          }
+        ],
+        "calibration_curve": [
+          {
+            "mean_predicted": 0.19994965935977774,
+            "actual_rate": 0.1800232288037166
+          },
+          {
+            "mean_predicted": 0.45111322789488695,
+            "actual_rate": 0.4250871080139373
+          },
+          {
+            "mean_predicted": 0.4924712964203491,
+            "actual_rate": 0.47093023255813954
+          },
+          {
+            "mean_predicted": 0.519541903999204,
+            "actual_rate": 0.5331010452961672
+          },
+          {
+            "mean_predicted": 0.5441911379237037,
+            "actual_rate": 0.5342624854819977
+          },
+          {
+            "mean_predicted": 0.6349964156131781,
+            "actual_rate": 0.6767441860465117
+          },
+          {
+            "mean_predicted": 0.6865256048972069,
+            "actual_rate": 0.7142857142857143
+          },
+          {
+            "mean_predicted": 0.6957428192132425,
+            "actual_rate": 0.6802325581395349
+          },
+          {
+            "mean_predicted": 0.7039055797306261,
+            "actual_rate": 0.7096399535423926
+          },
+          {
+            "mean_predicted": 0.7166541630642691,
+            "actual_rate": 0.7177700348432056
+          }
+        ],
+        "confusion_matrix": [
+          [
+            1545,
+            2206
+          ],
+          [
+            830,
+            4026
+          ]
+        ]
+      },
+      "robustness": {
+        "n": 4000,
+        "missing_fraction": 0.1,
+        "baseline_roc_auc": 0.6663,
+        "stressed_roc_auc": 0.666,
+        "roc_auc_drop": 0.0003,
+        "mean_prediction_shift": 0.0021
+      },
+      "gates": [
+        {
+          "name": "artifact_metadata_target",
+          "status": "pass",
+          "detail": "Artifact metadata target matches the configured engagement target.",
+          "value": "screening_completed_after_invitation_simulated",
+          "threshold": "screening_completed_after_invitation_simulated"
+        },
+        {
+          "name": "artifact_feature_set",
+          "status": "pass",
+          "detail": "Artifact was trained on feature-set v1.",
+          "value": "v1",
+          "threshold": "v1"
+        },
+        {
+          "name": "test_roc_auc_floor",
+          "status": "pass",
+          "detail": "Held-out ROC-AUC floor.",
+          "value": 0.6768,
+          "threshold": 0.62
+        },
+        {
+          "name": "test_pr_auc_floor",
+          "status": "pass",
+          "detail": "Held-out PR-AUC floor.",
+          "value": 0.6861,
+          "threshold": 0.62
+        },
+        {
+          "name": "test_brier_ceiling",
+          "status": "pass",
+          "detail": "Held-out Brier score ceiling (lower is better).",
+          "value": 0.2175,
+          "threshold": 0.24
+        },
+        {
+          "name": "test_ece_ceiling",
+          "status": "pass",
+          "detail": "Expected calibration error ceiling.",
+          "value": 0.0125,
+          "threshold": 0.05
+        },
+        {
+          "name": "top20_precision_floor",
+          "status": "pass",
+          "detail": "Precision among the highest-risk 20% of test people.",
+          "value": 0.7137,
+          "threshold": 0.6
+        },
+        {
+          "name": "top20_recall_floor",
+          "status": "pass",
+          "detail": "Recall among the highest-risk 20% of test people.",
+          "value": 0.2531,
+          "threshold": 0.2
+        },
+        {
+          "name": "validation_test_auc_gap",
+          "status": "pass",
+          "detail": "Validation and test ROC-AUC should be close on an IID split.",
+          "value": 0.0101,
+          "threshold": 0.05
+        },
+        {
+          "name": "validation_test_brier_gap",
+          "status": "pass",
+          "detail": "Validation and test Brier scores should be close.",
+          "value": 0.0018,
+          "threshold": 0.02
+        },
+        {
+          "name": "prediction_determinism",
+          "status": "pass",
+          "detail": "Repeated predictions on the same rows are identical.",
+          "value": true,
+          "threshold": true
+        },
+        {
+          "name": "subgroup_report_present",
+          "status": "pass",
+          "detail": "Subgroup metrics are reported for age band, sex, language, nationality and settlement.",
+          "value": [
+            "age_band",
+            "sex",
+            "preferred_language",
+            "nationality_group_simulated",
+            "settlement_type_simulated"
+          ],
+          "threshold": null
+        },
+        {
+          "name": "subgroup_small_cells_suppressed",
+          "status": "pass",
+          "detail": "Small-cell suppression mechanism works (verified on a synthetic cell). Test split suppressed cells=0.",
+          "value": true,
+          "threshold": true
+        },
+        {
+          "name": "missingness_robustness",
+          "status": "pass",
+          "detail": "ROC-AUC drop after masking 10% of numeric inputs.",
+          "value": 0.0003,
+          "threshold": 0.03
+        }
+      ],
+      "status": "pass"
+    },
+    "logistic_regression": {
+      "model": "logistic_regression",
+      "active_model": true,
+      "metadata": {
+        "model_name": "logistic_regression",
+        "model_version": "0.1.0",
+        "training_date_utc": "2026-11-21T07:45:09.442947+00:00",
+        "target": "screening_completed_after_invitation_simulated",
+        "target_definition": "Simulated completion of screening after an invitation, among people who were invited. Not a real clinical or behavioural outcome.",
+        "feature_set_version": "v1",
+        "training_rows": 40165,
+        "metrics": {
+          "validation": {
+            "n": 8607,
+            "positive_rate": 0.5640757522946439,
+            "threshold": 0.5,
+            "roc_auc": 0.6878837019844136,
+            "pr_auc": 0.696452838097846,
+            "brier_score": 0.21529624163323438,
+            "precision": 0.6544105523495466,
+            "recall": 0.8175077239958806,
+            "f1": 0.7269230769230769,
+            "accuracy": 0.6535378180550715,
+            "confusion_matrix": [
+              [
+                1656,
+                2096
+              ],
+              [
+                886,
+                3969
+              ]
+            ],
+            "calibration_error": 0.011537801506987817,
+            "top_k": [
+              {
+                "k": 861,
+                "fraction": 0.1,
+                "precision_at_k": 0.7282229965156795,
+                "recall_at_k": 0.12914521112255406
+              },
+              {
+                "k": 1722,
+                "fraction": 0.2,
+                "precision_at_k": 0.7317073170731707,
+                "recall_at_k": 0.25952626158599384
+              }
+            ],
+            "deciles": [
+              {
+                "decile": 1,
+                "n": 861,
+                "mean_predicted": 0.18445118217164788,
+                "actual_rate": 0.17305458768873402
+              },
+              {
+                "decile": 2,
+                "n": 861,
+                "mean_predicted": 0.43243463901567897,
+                "actual_rate": 0.42392566782810687
+              },
+              {
+                "decile": 3,
+                "n": 860,
+                "mean_predicted": 0.48508904773121464,
+                "actual_rate": 0.45465116279069767
+              },
+              {
+                "decile": 4,
+                "n": 861,
+                "mean_predicted": 0.5166384632613447,
+                "actual_rate": 0.5098722415795587
+              },
+              {
+                "decile": 5,
+                "n": 861,
+                "mean_predicted": 0.5475004513608411,
+                "actual_rate": 0.578397212543554
+              },
+              {
+                "decile": 6,
+                "n": 860,
+                "mean_predicted": 0.6248009932752157,
+                "actual_rate": 0.5953488372093023
+              },
+              {
+                "decile": 7,
+                "n": 861,
+                "mean_predicted": 0.6896107531513145,
+                "actual_rate": 0.7200929152148664
+              },
+              {
+                "decile": 8,
+                "n": 860,
+                "mean_predicted": 0.7034639808547113,
+                "actual_rate": 0.7220930232558139
+              },
+              {
+                "decile": 9,
+                "n": 861,
+                "mean_predicted": 0.7149785353887644,
+                "actual_rate": 0.735191637630662
+              },
+              {
+                "decile": 10,
+                "n": 861,
+                "mean_predicted": 0.7311408617416788,
+                "actual_rate": 0.7282229965156795
+              }
+            ],
+            "calibration_curve": [
+              {
+                "mean_predicted": 0.18445118217164788,
+                "actual_rate": 0.17305458768873402
+              },
+              {
+                "mean_predicted": 0.43243463901567913,
+                "actual_rate": 0.42392566782810687
+              },
+              {
+                "mean_predicted": 0.4850890477312147,
+                "actual_rate": 0.45465116279069767
+              },
+              {
+                "mean_predicted": 0.5166384632613443,
+                "actual_rate": 0.5098722415795587
+              },
+              {
+                "mean_predicted": 0.5475004513608408,
+                "actual_rate": 0.578397212543554
+              },
+              {
+                "mean_predicted": 0.6248009932752155,
+                "actual_rate": 0.5953488372093023
+              },
+              {
+                "mean_predicted": 0.6896107531513145,
+                "actual_rate": 0.7200929152148664
+              },
+              {
+                "mean_predicted": 0.7034639808547112,
+                "actual_rate": 0.7220930232558139
+              },
+              {
+                "mean_predicted": 0.714978535388765,
+                "actual_rate": 0.735191637630662
+              },
+              {
+                "mean_predicted": 0.7311408617416786,
+                "actual_rate": 0.7282229965156795
+              }
+            ]
+          },
+          "test": {
+            "n": 8607,
+            "positive_rate": 0.5641919367956315,
+            "threshold": 0.5,
+            "roc_auc": 0.6744086804748827,
+            "pr_auc": 0.6821208918862876,
+            "brier_score": 0.21760978787797106,
+            "precision": 0.6484093145293539,
+            "recall": 0.8142504118616145,
+            "f1": 0.7219280628081066,
+            "accuracy": 0.6461020099918671,
+            "confusion_matrix": [
+              [
+                1607,
+                2144
+              ],
+              [
+                902,
+                3954
+              ]
+            ],
+            "calibration_error": 0.011446975055268904,
+            "top_k": [
+              {
+                "k": 861,
+                "fraction": 0.1,
+                "precision_at_k": 0.6771196283391405,
+                "recall_at_k": 0.12005766062602966
+              },
+              {
+                "k": 1722,
+                "fraction": 0.2,
+                "precision_at_k": 0.6951219512195121,
+                "recall_at_k": 0.246499176276771
+              }
+            ],
+            "deciles": [
+              {
+                "decile": 1,
+                "n": 861,
+                "mean_predicted": 0.1870961973949213,
+                "actual_rate": 0.1765389082462253
+              },
+              {
+                "decile": 2,
+                "n": 861,
+                "mean_predicted": 0.4349465891753931,
+                "actual_rate": 0.4355400696864111
+              },
+              {
+                "decile": 3,
+                "n": 860,
+                "mean_predicted": 0.4859347049372243,
+                "actual_rate": 0.4813953488372093
+              },
+              {
+                "decile": 4,
+                "n": 861,
+                "mean_predicted": 0.5171732294120364,
+                "actual_rate": 0.5087108013937283
+              },
+              {
+                "decile": 5,
+                "n": 861,
+                "mean_predicted": 0.548522034893463,
+                "actual_rate": 0.5412311265969802
+              },
+              {
+                "decile": 6,
+                "n": 860,
+                "mean_predicted": 0.6338242357744471,
+                "actual_rate": 0.6744186046511628
+              },
+              {
+                "decile": 7,
+                "n": 861,
+                "mean_predicted": 0.6902951237710288,
+                "actual_rate": 0.7038327526132404
+              },
+              {
+                "decile": 8,
+                "n": 860,
+                "mean_predicted": 0.7035142971517626,
+                "actual_rate": 0.7302325581395349
+              },
+              {
+                "decile": 9,
+                "n": 861,
+                "mean_predicted": 0.7151169704483713,
+                "actual_rate": 0.7131242740998839
+              },
+              {
+                "decile": 10,
+                "n": 861,
+                "mean_predicted": 0.7319690857252207,
+                "actual_rate": 0.6771196283391405
+              }
+            ],
+            "calibration_curve": [
+              {
+                "mean_predicted": 0.1870961973949214,
+                "actual_rate": 0.1765389082462253
+              },
+              {
+                "mean_predicted": 0.43494658917539286,
+                "actual_rate": 0.4355400696864111
+              },
+              {
+                "mean_predicted": 0.4859347049372241,
+                "actual_rate": 0.4813953488372093
+              },
+              {
+                "mean_predicted": 0.5171732294120363,
+                "actual_rate": 0.5087108013937283
+              },
+              {
+                "mean_predicted": 0.548522034893464,
+                "actual_rate": 0.5412311265969802
+              },
+              {
+                "mean_predicted": 0.6338242357744462,
+                "actual_rate": 0.6744186046511628
+              },
+              {
+                "mean_predicted": 0.6902951237710281,
+                "actual_rate": 0.7038327526132404
+              },
+              {
+                "mean_predicted": 0.7035142971517624,
+                "actual_rate": 0.7302325581395349
+              },
+              {
+                "mean_predicted": 0.7151169704483709,
+                "actual_rate": 0.7131242740998839
+              },
+              {
+                "mean_predicted": 0.7319690857252216,
+                "actual_rate": 0.6771196283391405
+              }
+            ]
+          }
+        },
+        "active_model": true,
+        "synthetic_data_warning": "All data and outcomes are synthetic. Metrics describe simulation behaviour only and must not be read as clinical validity."
+      },
+      "validation": {
+        "overall": {
+          "n": 8607,
+          "positive_rate": 0.5640757522946439,
+          "threshold": 0.5,
+          "roc_auc": 0.6878837019844136,
+          "pr_auc": 0.696452838097846,
+          "brier_score": 0.21529624163323438,
+          "precision": 0.6544105523495466,
+          "recall": 0.8175077239958806,
+          "f1": 0.7269230769230769,
+          "accuracy": 0.6535378180550715,
+          "confusion_matrix": [
+            [
+              1656,
+              2096
+            ],
+            [
+              886,
+              3969
+            ]
+          ],
+          "calibration_error": 0.011537801506987817,
+          "top_k": [
+            {
+              "k": 861,
+              "fraction": 0.1,
+              "precision_at_k": 0.7282229965156795,
+              "recall_at_k": 0.12914521112255406
+            },
+            {
+              "k": 1722,
+              "fraction": 0.2,
+              "precision_at_k": 0.7317073170731707,
+              "recall_at_k": 0.25952626158599384
+            }
+          ],
+          "deciles": [
+            {
+              "decile": 1,
+              "n": 861,
+              "mean_predicted": 0.18445118217164788,
+              "actual_rate": 0.17305458768873402
+            },
+            {
+              "decile": 2,
+              "n": 861,
+              "mean_predicted": 0.43243463901567897,
+              "actual_rate": 0.42392566782810687
+            },
+            {
+              "decile": 3,
+              "n": 860,
+              "mean_predicted": 0.48508904773121464,
+              "actual_rate": 0.45465116279069767
+            },
+            {
+              "decile": 4,
+              "n": 861,
+              "mean_predicted": 0.5166384632613447,
+              "actual_rate": 0.5098722415795587
+            },
+            {
+              "decile": 5,
+              "n": 861,
+              "mean_predicted": 0.5475004513608411,
+              "actual_rate": 0.578397212543554
+            },
+            {
+              "decile": 6,
+              "n": 860,
+              "mean_predicted": 0.6248009932752157,
+              "actual_rate": 0.5953488372093023
+            },
+            {
+              "decile": 7,
+              "n": 861,
+              "mean_predicted": 0.6896107531513145,
+              "actual_rate": 0.7200929152148664
+            },
+            {
+              "decile": 8,
+              "n": 860,
+              "mean_predicted": 0.7034639808547113,
+              "actual_rate": 0.7220930232558139
+            },
+            {
+              "decile": 9,
+              "n": 861,
+              "mean_predicted": 0.7149785353887644,
+              "actual_rate": 0.735191637630662
+            },
+            {
+              "decile": 10,
+              "n": 861,
+              "mean_predicted": 0.7311408617416788,
+              "actual_rate": 0.7282229965156795
+            }
+          ],
+          "calibration_curve": [
+            {
+              "mean_predicted": 0.18445118217164788,
+              "actual_rate": 0.17305458768873402
+            },
+            {
+              "mean_predicted": 0.43243463901567913,
+              "actual_rate": 0.42392566782810687
+            },
+            {
+              "mean_predicted": 0.4850890477312147,
+              "actual_rate": 0.45465116279069767
+            },
+            {
+              "mean_predicted": 0.5166384632613443,
+              "actual_rate": 0.5098722415795587
+            },
+            {
+              "mean_predicted": 0.5475004513608408,
+              "actual_rate": 0.578397212543554
+            },
+            {
+              "mean_predicted": 0.6248009932752155,
+              "actual_rate": 0.5953488372093023
+            },
+            {
+              "mean_predicted": 0.6896107531513145,
+              "actual_rate": 0.7200929152148664
+            },
+            {
+              "mean_predicted": 0.7034639808547112,
+              "actual_rate": 0.7220930232558139
+            },
+            {
+              "mean_predicted": 0.714978535388765,
+              "actual_rate": 0.735191637630662
+            },
+            {
+              "mean_predicted": 0.7311408617416786,
+              "actual_rate": 0.7282229965156795
+            }
+          ]
+        },
+        "subgroups": {
+          "age_band": {
+            "groups": [
+              {
+                "group": "0_4",
+                "n": 299,
+                "positive_rate": 0.5451505016722408,
+                "roc_auc": 0.7071003247924937,
+                "average_precision": 0.7200743505824732,
+                "brier_score": 0.2184277222331138,
+                "calibration_error": 0.053938597599905734
+              },
+              {
+                "group": "12_17",
+                "n": 985,
+                "positive_rate": 0.5705583756345177,
+                "roc_auc": 0.7000159847892111,
+                "average_precision": 0.7207245294478595,
+                "brier_score": 0.21460915842643105,
+                "calibration_error": 0.047795571046691354
+              },
+              {
+                "group": "18_39",
+                "n": 3460,
+                "positive_rate": 0.5586705202312139,
+                "roc_auc": 0.687525557383886,
+                "average_precision": 0.6978249970981559,
+                "brier_score": 0.21584388635331858,
+                "calibration_error": 0.015631871057573254
+              },
+              {
+                "group": "40_59",
+                "n": 2173,
+                "positive_rate": 0.563276576161988,
+                "roc_auc": 0.6896475133783756,
+                "average_precision": 0.692741343620813,
+                "brier_score": 0.21484358264177664,
+                "calibration_error": 0.017496656458640594
+              },
+              {
+                "group": "5_11",
+                "n": 888,
+                "positive_rate": 0.5698198198198198,
+                "roc_auc": 0.6900958135877326,
+                "average_precision": 0.6875606150880491,
+                "brier_score": 0.21193038715627918,
+                "calibration_error": 0.023505022955589823
+              },
+              {
+                "group": "60_plus",
+                "n": 802,
+                "positive_rate": 0.5822942643391521,
+                "roc_auc": 0.6653200805394867,
+                "average_precision": 0.6917560456845734,
+                "brier_score": 0.21756322454074037,
+                "calibration_error": 0.0251592483245429
+              }
+            ],
+            "suppressed_cells": 0
+          },
+          "sex": {
+            "groups": [
+              {
+                "group": "female",
+                "n": 4194,
+                "positive_rate": 0.5593705293276109,
+                "roc_auc": 0.6816073596764134,
+                "average_precision": 0.6927165410141733,
+                "brier_score": 0.21753787949794895,
+                "calibration_error": 0.011301660915250632
+              },
+              {
+                "group": "male",
+                "n": 4413,
+                "positive_rate": 0.5685474733741219,
+                "roc_auc": 0.6934558697931146,
+                "average_precision": 0.7005184597977092,
+                "brier_score": 0.21316584752387274,
+                "calibration_error": 0.0179395063467685
+              }
+            ],
+            "suppressed_cells": 0
+          },
+          "preferred_language": {
+            "groups": [
+              {
+                "group": "Arabic",
+                "n": 2955,
+                "positive_rate": 0.5685279187817259,
+                "roc_auc": 0.6841307189542484,
+                "average_precision": 0.6968588060037852,
+                "brier_score": 0.2145751162649996,
+                "calibration_error": 0.009242411034092252
+              },
+              {
+                "group": "Bengali",
+                "n": 333,
+                "positive_rate": 0.5525525525525525,
+                "roc_auc": 0.6480522322731253,
+                "average_precision": 0.6532081204264613,
+                "brier_score": 0.22769512479525536,
+                "calibration_error": 0.05517679138037565
+              },
+              {
+                "group": "English",
+                "n": 2552,
+                "positive_rate": 0.5662225705329154,
+                "roc_auc": 0.6969883378187877,
+                "average_precision": 0.7084416475685156,
+                "brier_score": 0.2131012121628825,
+                "calibration_error": 0.0305523016271238
+              },
+              {
+                "group": "Hindi",
+                "n": 659,
+                "positive_rate": 0.5842185128983308,
+                "roc_auc": 0.6979524125509527,
+                "average_precision": 0.7334970379907781,
+                "brier_score": 0.21195736156382622,
+                "calibration_error": 0.03251248921608161
+              },
+              {
+                "group": "Malayalam",
+                "n": 749,
+                "positive_rate": 0.5527369826435247,
+                "roc_auc": 0.6936188622106856,
+                "average_precision": 0.6869612691792377,
+                "brier_score": 0.21739093462075526,
+                "calibration_error": 0.04028198158141648
+              },
+              {
+                "group": "Other",
+                "n": 207,
+                "positive_rate": 0.5072463768115942,
+                "roc_auc": 0.6862745098039216,
+                "average_precision": 0.6637396450042417,
+                "brier_score": 0.222333960890308,
+                "calibration_error": 0.05455893150234489
+              },
+              {
+                "group": "Tagalog",
+                "n": 512,
+                "positive_rate": 0.546875,
+                "roc_auc": 0.695027709359606,
+                "average_precision": 0.688375267263268,
+                "brier_score": 0.21540931253330403,
+                "calibration_error": 0.0359482276467598
+              },
+              {
+                "group": "Urdu",
+                "n": 640,
+                "positive_rate": 0.565625,
+                "roc_auc": 0.6700683651973449,
+                "average_precision": 0.697170214227046,
+                "brier_score": 0.21954703742941523,
+                "calibration_error": 0.03127235932033
+              }
+            ],
+            "suppressed_cells": 0
+          },
+          "nationality_group_simulated": {
+            "groups": [
+              {
+                "group": "African",
+                "n": 645,
+                "positive_rate": 0.5705426356589147,
+                "roc_auc": 0.6787788416261183,
+                "average_precision": 0.6933815782587103,
+                "brier_score": 0.21704626112153846,
+                "calibration_error": 0.017851105096666486
+              },
+              {
+                "group": "European_North_American",
+                "n": 509,
+                "positive_rate": 0.5854616895874263,
+                "roc_auc": 0.7358058462419288,
+                "average_precision": 0.7582766416830294,
+                "brier_score": 0.20341736398402088,
+                "calibration_error": 0.07887166275728937
+              },
+              {
+                "group": "MENA_non_UAE",
+                "n": 1768,
+                "positive_rate": 0.5593891402714932,
+                "roc_auc": 0.6841027944098823,
+                "average_precision": 0.6950766107900919,
+                "brier_score": 0.21551581958483826,
+                "calibration_error": 0.011097651867113294
+              },
+              {
+                "group": "Other",
+                "n": 446,
+                "positive_rate": 0.5650224215246636,
+                "roc_auc": 0.6632711503845525,
+                "average_precision": 0.6962998392250761,
+                "brier_score": 0.22154570786872393,
+                "calibration_error": 0.03602529403822268
+              },
+              {
+                "group": "South_Asian",
+                "n": 2874,
+                "positive_rate": 0.5608907446068198,
+                "roc_auc": 0.6880763528685414,
+                "average_precision": 0.6951433177341094,
+                "brier_score": 0.21645999180184747,
+                "calibration_error": 0.018255640086016666
+              },
+              {
+                "group": "Southeast_Asian",
+                "n": 824,
+                "positive_rate": 0.5388349514563107,
+                "roc_auc": 0.692709815078236,
+                "average_precision": 0.6805594030037545,
+                "brier_score": 0.21627261772720988,
+                "calibration_error": 0.0289888569560393
+              },
+              {
+                "group": "UAE",
+                "n": 1541,
+                "positive_rate": 0.5788449059052563,
+                "roc_auc": 0.6812792360789625,
+                "average_precision": 0.6979271554884536,
+                "brier_score": 0.21373424196289015,
+                "calibration_error": 0.015601343357417943
+              }
+            ],
+            "suppressed_cells": 0
+          },
+          "settlement_type_simulated": {
+            "groups": [
+              {
+                "group": "remote",
+                "n": 563,
+                "positive_rate": 0.46003552397868563,
+                "roc_auc": 0.6559388335704125,
+                "average_precision": 0.5671124964735068,
+                "brier_score": 0.2243039375687987,
+                "calibration_error": 0.029638889522349256
+              },
+              {
+                "group": "suburban",
+                "n": 2528,
+                "positive_rate": 0.586629746835443,
+                "roc_auc": 0.671834216817714,
+                "average_precision": 0.6957838680106991,
+                "brier_score": 0.21488541353169824,
+                "calibration_error": 0.015251549029877279
+              },
+              {
+                "group": "urban",
+                "n": 5516,
+                "positive_rate": 0.5643582306018854,
+                "roc_auc": 0.6915228969463296,
+                "average_precision": 0.7018343795152893,
+                "brier_score": 0.21456513949925335,
+                "calibration_error": 0.018141526176324814
+              }
+            ],
+            "suppressed_cells": 0
+          }
+        }
+      },
+      "test": {
+        "overall": {
+          "n": 8607,
+          "positive_rate": 0.5641919367956315,
+          "threshold": 0.5,
+          "roc_auc": 0.6744086804748827,
+          "pr_auc": 0.6821208918862876,
+          "brier_score": 0.21760978787797106,
+          "precision": 0.6484093145293539,
+          "recall": 0.8142504118616145,
+          "f1": 0.7219280628081066,
+          "accuracy": 0.6461020099918671,
+          "confusion_matrix": [
+            [
+              1607,
+              2144
+            ],
+            [
+              902,
+              3954
+            ]
+          ],
+          "calibration_error": 0.011446975055268904,
+          "top_k": [
+            {
+              "k": 861,
+              "fraction": 0.1,
+              "precision_at_k": 0.6771196283391405,
+              "recall_at_k": 0.12005766062602966
+            },
+            {
+              "k": 1722,
+              "fraction": 0.2,
+              "precision_at_k": 0.6951219512195121,
+              "recall_at_k": 0.246499176276771
+            }
+          ],
+          "deciles": [
+            {
+              "decile": 1,
+              "n": 861,
+              "mean_predicted": 0.1870961973949213,
+              "actual_rate": 0.1765389082462253
+            },
+            {
+              "decile": 2,
+              "n": 861,
+              "mean_predicted": 0.4349465891753931,
+              "actual_rate": 0.4355400696864111
+            },
+            {
+              "decile": 3,
+              "n": 860,
+              "mean_predicted": 0.4859347049372243,
+              "actual_rate": 0.4813953488372093
+            },
+            {
+              "decile": 4,
+              "n": 861,
+              "mean_predicted": 0.5171732294120364,
+              "actual_rate": 0.5087108013937283
+            },
+            {
+              "decile": 5,
+              "n": 861,
+              "mean_predicted": 0.548522034893463,
+              "actual_rate": 0.5412311265969802
+            },
+            {
+              "decile": 6,
+              "n": 860,
+              "mean_predicted": 0.6338242357744471,
+              "actual_rate": 0.6744186046511628
+            },
+            {
+              "decile": 7,
+              "n": 861,
+              "mean_predicted": 0.6902951237710288,
+              "actual_rate": 0.7038327526132404
+            },
+            {
+              "decile": 8,
+              "n": 860,
+              "mean_predicted": 0.7035142971517626,
+              "actual_rate": 0.7302325581395349
+            },
+            {
+              "decile": 9,
+              "n": 861,
+              "mean_predicted": 0.7151169704483713,
+              "actual_rate": 0.7131242740998839
+            },
+            {
+              "decile": 10,
+              "n": 861,
+              "mean_predicted": 0.7319690857252207,
+              "actual_rate": 0.6771196283391405
+            }
+          ],
+          "calibration_curve": [
+            {
+              "mean_predicted": 0.1870961973949214,
+              "actual_rate": 0.1765389082462253
+            },
+            {
+              "mean_predicted": 0.43494658917539286,
+              "actual_rate": 0.4355400696864111
+            },
+            {
+              "mean_predicted": 0.4859347049372241,
+              "actual_rate": 0.4813953488372093
+            },
+            {
+              "mean_predicted": 0.5171732294120363,
+              "actual_rate": 0.5087108013937283
+            },
+            {
+              "mean_predicted": 0.548522034893464,
+              "actual_rate": 0.5412311265969802
+            },
+            {
+              "mean_predicted": 0.6338242357744462,
+              "actual_rate": 0.6744186046511628
+            },
+            {
+              "mean_predicted": 0.6902951237710281,
+              "actual_rate": 0.7038327526132404
+            },
+            {
+              "mean_predicted": 0.7035142971517624,
+              "actual_rate": 0.7302325581395349
+            },
+            {
+              "mean_predicted": 0.7151169704483709,
+              "actual_rate": 0.7131242740998839
+            },
+            {
+              "mean_predicted": 0.7319690857252216,
+              "actual_rate": 0.6771196283391405
+            }
+          ]
+        },
+        "subgroups": {
+          "age_band": {
+            "groups": [
+              {
+                "group": "0_4",
+                "n": 316,
+                "positive_rate": 0.560126582278481,
+                "roc_auc": 0.675202211112466,
+                "average_precision": 0.6876265712627458,
+                "brier_score": 0.22126822477798153,
+                "calibration_error": 0.05909996579154023
+              },
+              {
+                "group": "12_17",
+                "n": 926,
+                "positive_rate": 0.5464362850971922,
+                "roc_auc": 0.6654714850367024,
+                "average_precision": 0.6521292695685773,
+                "brier_score": 0.21987071925566454,
+                "calibration_error": 0.01981868998277372
+              },
+              {
+                "group": "18_39",
+                "n": 3480,
+                "positive_rate": 0.5623563218390805,
+                "roc_auc": 0.6731540329829349,
+                "average_precision": 0.6791260983891807,
+                "brier_score": 0.21761753120193908,
+                "calibration_error": 0.01600704156128626
+              },
+              {
+                "group": "40_59",
+                "n": 2161,
+                "positive_rate": 0.5664044423877834,
+                "roc_auc": 0.681919245819993,
+                "average_precision": 0.6985129620662519,
+                "brier_score": 0.21666008362743341,
+                "calibration_error": 0.021996810321343256
+              },
+              {
+                "group": "5_11",
+                "n": 855,
+                "positive_rate": 0.5766081871345029,
+                "roc_auc": 0.6681328656438762,
+                "average_precision": 0.6914780733665713,
+                "brier_score": 0.2174297456073807,
+                "calibration_error": 0.014957793278954678
+              },
+              {
+                "group": "60_plus",
+                "n": 869,
+                "positive_rate": 0.5742232451093211,
+                "roc_auc": 0.6747657477116393,
+                "average_precision": 0.683226923804467,
+                "brier_score": 0.21637804074702796,
+                "calibration_error": 0.02202025998197018
+              }
+            ],
+            "suppressed_cells": 0
+          },
+          "sex": {
+            "groups": [
+              {
+                "group": "female",
+                "n": 4212,
+                "positive_rate": 0.5614909781576448,
+                "roc_auc": 0.6799751840307865,
+                "average_precision": 0.6844136868364696,
+                "brier_score": 0.21664725221649486,
+                "calibration_error": 0.019389513665582496
+              },
+              {
+                "group": "male",
+                "n": 4395,
+                "positive_rate": 0.5667804323094425,
+                "roc_auc": 0.6689517135637876,
+                "average_precision": 0.680528850333956,
+                "brier_score": 0.21853224526275786,
+                "calibration_error": 0.010020801673122933
+              }
+            ],
+            "suppressed_cells": 0
+          },
+          "preferred_language": {
+            "groups": [
+              {
+                "group": "Arabic",
+                "n": 2848,
+                "positive_rate": 0.5632022471910112,
+                "roc_auc": 0.6753509113069416,
+                "average_precision": 0.6834144326674798,
+                "brier_score": 0.21711940651883702,
+                "calibration_error": 0.012526883845557401
+              },
+              {
+                "group": "Bengali",
+                "n": 358,
+                "positive_rate": 0.5586592178770949,
+                "roc_auc": 0.6912341772151898,
+                "average_precision": 0.7062450621557606,
+                "brier_score": 0.21466902567371135,
+                "calibration_error": 0.03502067137340778
+              },
+              {
+                "group": "English",
+                "n": 2577,
+                "positive_rate": 0.5587892898719441,
+                "roc_auc": 0.6708272256425291,
+                "average_precision": 0.6738131824982234,
+                "brier_score": 0.2205352856997062,
+                "calibration_error": 0.024983996883255498
+              },
+              {
+                "group": "Hindi",
+                "n": 654,
+                "positive_rate": 0.5519877675840978,
+                "roc_auc": 0.657587475064525,
+                "average_precision": 0.6619206631804829,
+                "brier_score": 0.22441002980340918,
+                "calibration_error": 0.02710092194134679
+              },
+              {
+                "group": "Malayalam",
+                "n": 745,
+                "positive_rate": 0.5516778523489932,
+                "roc_auc": 0.6554992205370281,
+                "average_precision": 0.6580198191287236,
+                "brier_score": 0.22400213185748127,
+                "calibration_error": 0.03249928019298247
+              },
+              {
+                "group": "Other",
+                "n": 238,
+                "positive_rate": 0.6050420168067226,
+                "roc_auc": 0.7041962174940898,
+                "average_precision": 0.7509454479080353,
+                "brier_score": 0.20818901814668822,
+                "calibration_error": 0.048417270002071036
+              },
+              {
+                "group": "Tagalog",
+                "n": 541,
+                "positive_rate": 0.5988909426987061,
+                "roc_auc": 0.7003328213005632,
+                "average_precision": 0.7381474320564152,
+                "brier_score": 0.20745936793621977,
+                "calibration_error": 0.05162934865718434
+              },
+              {
+                "group": "Urdu",
+                "n": 646,
+                "positive_rate": 0.5758513931888545,
+                "roc_auc": 0.6931363315281374,
+                "average_precision": 0.6986711044406946,
+                "brier_score": 0.20744609901402117,
+                "calibration_error": 0.04069001741952201
+              }
+            ],
+            "suppressed_cells": 0
+          },
+          "nationality_group_simulated": {
+            "groups": [
+              {
+                "group": "African",
+                "n": 625,
+                "positive_rate": 0.5632,
+                "roc_auc": 0.655011655011655,
+                "average_precision": 0.6681496495426735,
+                "brier_score": 0.22363785778477077,
+                "calibration_error": 0.03163639621780083
+              },
+              {
+                "group": "European_North_American",
+                "n": 518,
+                "positive_rate": 0.6138996138996139,
+                "roc_auc": 0.6924528301886792,
+                "average_precision": 0.7317689041218849,
+                "brier_score": 0.20617816050489843,
+                "calibration_error": 0.06266750836246077
+              },
+              {
+                "group": "MENA_non_UAE",
+                "n": 1695,
+                "positive_rate": 0.552212389380531,
+                "roc_auc": 0.6730572165354773,
+                "average_precision": 0.6630022062745189,
+                "brier_score": 0.21986926544134294,
+                "calibration_error": 0.024916701910515513
+              },
+              {
+                "group": "Other",
+                "n": 425,
+                "positive_rate": 0.56,
+                "roc_auc": 0.6758414595784838,
+                "average_precision": 0.713292304687754,
+                "brier_score": 0.22079618763935951,
+                "calibration_error": 0.022922596604053144
+              },
+              {
+                "group": "South_Asian",
+                "n": 2899,
+                "positive_rate": 0.5619179027250776,
+                "roc_auc": 0.673150041327707,
+                "average_precision": 0.6797788450510723,
+                "brier_score": 0.2177508100484913,
+                "calibration_error": 0.012424543499022375
+              },
+              {
+                "group": "Southeast_Asian",
+                "n": 874,
+                "positive_rate": 0.5709382151029748,
+                "roc_auc": 0.7049458917835671,
+                "average_precision": 0.7257938187483879,
+                "brier_score": 0.21209284491285801,
+                "calibration_error": 0.04356272873458257
+              },
+              {
+                "group": "UAE",
+                "n": 1571,
+                "positive_rate": 0.5626989178866963,
+                "roc_auc": 0.66904272626081,
+                "average_precision": 0.6827642036266738,
+                "brier_score": 0.218490112383488,
+                "calibration_error": 0.019440652199306862
+              }
+            ],
+            "suppressed_cells": 0
+          },
+          "settlement_type_simulated": {
+            "groups": [
+              {
+                "group": "remote",
+                "n": 537,
+                "positive_rate": 0.44692737430167595,
+                "roc_auc": 0.7013608305274971,
+                "average_precision": 0.6138333372206317,
+                "brier_score": 0.21408661078361166,
+                "calibration_error": 0.04255864055933365
+              },
+              {
+                "group": "suburban",
+                "n": 2503,
+                "positive_rate": 0.5725129844186976,
+                "roc_auc": 0.6520181828853917,
+                "average_precision": 0.6800447570088415,
+                "brier_score": 0.22263583437263643,
+                "calibration_error": 0.019399319793079246
+              },
+              {
+                "group": "urban",
+                "n": 5567,
+                "positive_rate": 0.5717621699299443,
+                "roc_auc": 0.6750018976652393,
+                "average_precision": 0.6852853286579674,
+                "brier_score": 0.21568985824325285,
+                "calibration_error": 0.020832950774890148
+              }
+            ],
+            "suppressed_cells": 0
+          }
+        }
+      },
+      "operational": {
+        "capacity_table": [
+          {
+            "threshold": 0.3,
+            "coverage": 0.9194,
+            "precision": 0.6004,
+            "recall": 0.9784
+          },
+          {
+            "threshold": 0.4,
+            "coverage": 0.8858,
+            "precision": 0.6108,
+            "recall": 0.959
+          },
+          {
+            "threshold": 0.5,
+            "coverage": 0.7085,
+            "precision": 0.6484,
+            "recall": 0.8143
+          },
+          {
+            "threshold": 0.6,
+            "coverage": 0.4651,
+            "precision": 0.708,
+            "recall": 0.5836
+          },
+          {
+            "threshold": 0.7,
+            "coverage": 0.283,
+            "precision": 0.7069,
+            "recall": 0.3546
+          }
+        ],
+        "top_k": [
+          {
+            "k": 861,
+            "fraction": 0.1,
+            "precision_at_k": 0.6771196283391405,
+            "recall_at_k": 0.12005766062602966
+          },
+          {
+            "k": 1722,
+            "fraction": 0.2,
+            "precision_at_k": 0.6951219512195121,
+            "recall_at_k": 0.246499176276771
+          }
+        ],
+        "deciles": [
+          {
+            "decile": 1,
+            "n": 861,
+            "mean_predicted": 0.1870961973949213,
+            "actual_rate": 0.1765389082462253
+          },
+          {
+            "decile": 2,
+            "n": 861,
+            "mean_predicted": 0.4349465891753931,
+            "actual_rate": 0.4355400696864111
+          },
+          {
+            "decile": 3,
+            "n": 860,
+            "mean_predicted": 0.4859347049372243,
+            "actual_rate": 0.4813953488372093
+          },
+          {
+            "decile": 4,
+            "n": 861,
+            "mean_predicted": 0.5171732294120364,
+            "actual_rate": 0.5087108013937283
+          },
+          {
+            "decile": 5,
+            "n": 861,
+            "mean_predicted": 0.548522034893463,
+            "actual_rate": 0.5412311265969802
+          },
+          {
+            "decile": 6,
+            "n": 860,
+            "mean_predicted": 0.6338242357744471,
+            "actual_rate": 0.6744186046511628
+          },
+          {
+            "decile": 7,
+            "n": 861,
+            "mean_predicted": 0.6902951237710288,
+            "actual_rate": 0.7038327526132404
+          },
+          {
+            "decile": 8,
+            "n": 860,
+            "mean_predicted": 0.7035142971517626,
+            "actual_rate": 0.7302325581395349
+          },
+          {
+            "decile": 9,
+            "n": 861,
+            "mean_predicted": 0.7151169704483713,
+            "actual_rate": 0.7131242740998839
+          },
+          {
+            "decile": 10,
+            "n": 861,
+            "mean_predicted": 0.7319690857252207,
+            "actual_rate": 0.6771196283391405
+          }
+        ],
+        "calibration_curve": [
+          {
+            "mean_predicted": 0.1870961973949214,
+            "actual_rate": 0.1765389082462253
+          },
+          {
+            "mean_predicted": 0.43494658917539286,
+            "actual_rate": 0.4355400696864111
+          },
+          {
+            "mean_predicted": 0.4859347049372241,
+            "actual_rate": 0.4813953488372093
+          },
+          {
+            "mean_predicted": 0.5171732294120363,
+            "actual_rate": 0.5087108013937283
+          },
+          {
+            "mean_predicted": 0.548522034893464,
+            "actual_rate": 0.5412311265969802
+          },
+          {
+            "mean_predicted": 0.6338242357744462,
+            "actual_rate": 0.6744186046511628
+          },
+          {
+            "mean_predicted": 0.6902951237710281,
+            "actual_rate": 0.7038327526132404
+          },
+          {
+            "mean_predicted": 0.7035142971517624,
+            "actual_rate": 0.7302325581395349
+          },
+          {
+            "mean_predicted": 0.7151169704483709,
+            "actual_rate": 0.7131242740998839
+          },
+          {
+            "mean_predicted": 0.7319690857252216,
+            "actual_rate": 0.6771196283391405
+          }
+        ],
+        "confusion_matrix": [
+          [
+            1607,
+            2144
+          ],
+          [
+            902,
+            3954
+          ]
+        ]
+      },
+      "robustness": {
+        "n": 4000,
+        "missing_fraction": 0.1,
+        "baseline_roc_auc": 0.6637,
+        "stressed_roc_auc": 0.6634,
+        "roc_auc_drop": 0.0003,
+        "mean_prediction_shift": 0.005
+      },
+      "gates": [
+        {
+          "name": "artifact_metadata_target",
+          "status": "pass",
+          "detail": "Artifact metadata target matches the configured engagement target.",
+          "value": "screening_completed_after_invitation_simulated",
+          "threshold": "screening_completed_after_invitation_simulated"
+        },
+        {
+          "name": "artifact_feature_set",
+          "status": "pass",
+          "detail": "Artifact was trained on feature-set v1.",
+          "value": "v1",
+          "threshold": "v1"
+        },
+        {
+          "name": "test_roc_auc_floor",
+          "status": "pass",
+          "detail": "Held-out ROC-AUC floor.",
+          "value": 0.6744,
+          "threshold": 0.62
+        },
+        {
+          "name": "test_pr_auc_floor",
+          "status": "pass",
+          "detail": "Held-out PR-AUC floor.",
+          "value": 0.6821,
+          "threshold": 0.62
+        },
+        {
+          "name": "test_brier_ceiling",
+          "status": "pass",
+          "detail": "Held-out Brier score ceiling (lower is better).",
+          "value": 0.2176,
+          "threshold": 0.24
+        },
+        {
+          "name": "test_ece_ceiling",
+          "status": "pass",
+          "detail": "Expected calibration error ceiling.",
+          "value": 0.0114,
+          "threshold": 0.05
+        },
+        {
+          "name": "top20_precision_floor",
+          "status": "pass",
+          "detail": "Precision among the highest-risk 20% of test people.",
+          "value": 0.6951,
+          "threshold": 0.6
+        },
+        {
+          "name": "top20_recall_floor",
+          "status": "pass",
+          "detail": "Recall among the highest-risk 20% of test people.",
+          "value": 0.2465,
+          "threshold": 0.2
+        },
+        {
+          "name": "validation_test_auc_gap",
+          "status": "pass",
+          "detail": "Validation and test ROC-AUC should be close on an IID split.",
+          "value": 0.0135,
+          "threshold": 0.05
+        },
+        {
+          "name": "validation_test_brier_gap",
+          "status": "pass",
+          "detail": "Validation and test Brier scores should be close.",
+          "value": 0.0023,
+          "threshold": 0.02
+        },
+        {
+          "name": "prediction_determinism",
+          "status": "pass",
+          "detail": "Repeated predictions on the same rows are identical.",
+          "value": true,
+          "threshold": true
+        },
+        {
+          "name": "subgroup_report_present",
+          "status": "pass",
+          "detail": "Subgroup metrics are reported for age band, sex, language, nationality and settlement.",
+          "value": [
+            "age_band",
+            "sex",
+            "preferred_language",
+            "nationality_group_simulated",
+            "settlement_type_simulated"
+          ],
+          "threshold": null
+        },
+        {
+          "name": "subgroup_small_cells_suppressed",
+          "status": "pass",
+          "detail": "Small-cell suppression mechanism works (verified on a synthetic cell). Test split suppressed cells=0.",
+          "value": true,
+          "threshold": true
+        },
+        {
+          "name": "missingness_robustness",
+          "status": "pass",
+          "detail": "ROC-AUC drop after masking 10% of numeric inputs.",
+          "value": 0.0003,
+          "threshold": 0.03
+        }
+      ],
+      "status": "pass"
+    }
+  },
+  "status": "pass",
+  "gate_summary": {
+    "pass": 34,
+    "warn": 0,
+    "fail": 0
+  },
+  "limitations": [
+    "All data and outcomes are synthetic; metrics describe the simulation only.",
+    "Random IID splits on synthetic data can be optimistic if the target was generated from overlapping variables.",
+    "No invitation timestamp exists; baseline assessments are assumed available at invitation time.",
+    "The engagement model is not a clinical risk model and must not be used to deprioritise care.",
+    "Subgroup cells below 100 are suppressed; no fairness or clinical validity claim is made."
+  ],
+  "synthetic_data_caveat": "Synthetic outcomes may have been generated from some of the same self-reported variables used as features. Random-split performance can therefore be optimistic and is not evidence of real-world validity."
+}

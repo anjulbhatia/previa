@@ -1,0 +1,334 @@
+{
+  "logistic_regression": {
+    "global": [
+      {
+        "feature": "categorical__outreach_consent_status_opted_out",
+        "coefficient": -1.936734833417148
+      },
+      {
+        "feature": "categorical__outreach_consent_status_opted_in",
+        "coefficient": 1.2801867179249788
+      },
+      {
+        "feature": "categorical__reported_access_barrier_none_reported",
+        "coefficient": 0.6214885841325156
+      },
+      {
+        "feature": "categorical__settlement_type_simulated_remote",
+        "coefficient": -0.4984256991456582
+      },
+      {
+        "feature": "categorical__reported_access_barrier_cost",
+        "coefficient": -0.4257640256857184
+      },
+      {
+        "feature": "categorical__outreach_consent_status_not_yet_asked",
+        "coefficient": 0.2830992433821909
+      },
+      {
+        "feature": "categorical__reported_access_barrier_time_work",
+        "coefficient": -0.23809175626125315
+      },
+      {
+        "feature": "categorical__sex_female",
+        "coefficient": -0.18937940197229172
+      },
+      {
+        "feature": "categorical__sex_male",
+        "coefficient": -0.18406947013767347
+      },
+      {
+        "feature": "categorical__reported_access_barrier_language",
+        "coefficient": -0.1830727028114059
+      },
+      {
+        "feature": "categorical__insurance_access_category_limited_or_unknown",
+        "coefficient": -0.14767028146877154
+      },
+      {
+        "feature": "categorical__nationality_group_simulated_Southeast_Asian",
+        "coefficient": -0.12906059019195792
+      },
+      {
+        "feature": "categorical__age_band_60_plus",
+        "coefficient": -0.1222453552147836
+      },
+      {
+        "feature": "categorical__insurance_access_category_public",
+        "coefficient": -0.11868166603219617
+      },
+      {
+        "feature": "categorical__outreach_channel_simulated_Email",
+        "coefficient": -0.10952210266425023
+      },
+      {
+        "feature": "categorical__preferred_contact_channel_Email",
+        "coefficient": -0.10952210266424921
+      },
+      {
+        "feature": "categorical__age_band_40_59",
+        "coefficient": -0.10839199967476398
+      },
+      {
+        "feature": "categorical__insurance_access_category_private",
+        "coefficient": -0.10709692460900061
+      },
+      {
+        "feature": "categorical__preferred_language_Urdu",
+        "coefficient": -0.10335047775090359
+      },
+      {
+        "feature": "categorical__food_insecurity_category_self_reported_simulated_unknown",
+        "coefficient": -0.10253458793686133
+      },
+      {
+        "feature": "categorical__reported_access_barrier_transport",
+        "coefficient": -0.0920385454596913
+      },
+      {
+        "feature": "categorical__food_pattern_self_reported_simulated_Mixed",
+        "coefficient": -0.09151251012515027
+      },
+      {
+        "feature": "categorical__food_pattern_self_reported_simulated_Southeast_Asian",
+        "coefficient": -0.09082588309495244
+      },
+      {
+        "feature": "categorical__food_insecurity_category_self_reported_simulated_moderate",
+        "coefficient": -0.09061899248180365
+      },
+      {
+        "feature": "categorical__nationality_group_simulated_MENA_non_UAE",
+        "coefficient": -0.08168189382238039
+      },
+      {
+        "feature": "categorical__food_insecurity_category_self_reported_simulated_severe",
+        "coefficient": -0.0778778803110889
+      },
+      {
+        "feature": "categorical__preferred_language_Hindi",
+        "coefficient": -0.0743849521416134
+      },
+      {
+        "feature": "categorical__preferred_contact_channel_App",
+        "coefficient": -0.07275796575192046
+      },
+      {
+        "feature": "categorical__outreach_channel_simulated_App",
+        "coefficient": -0.07275796575192046
+      },
+      {
+        "feature": "categorical__settlement_type_simulated_suburban",
+        "coefficient": 0.07142674435371746
+      }
+    ],
+    "local_example": [
+      {
+        "feature": "categorical__outreach_consent_status_opted_out",
+        "contribution": -1.936734833417148
+      },
+      {
+        "feature": "categorical__reported_access_barrier_cost",
+        "contribution": -0.4257640256857184
+      },
+      {
+        "feature": "categorical__sex_female",
+        "contribution": -0.18937940197229172
+      },
+      {
+        "feature": "categorical__insurance_access_category_private",
+        "contribution": -0.10709692460900061
+      },
+      {
+        "feature": "categorical__settlement_type_simulated_suburban",
+        "contribution": 0.07142674435371746
+      },
+      {
+        "feature": "categorical__preferred_contact_channel_WhatsApp",
+        "contribution": -0.06715856091358537
+      },
+      {
+        "feature": "categorical__outreach_channel_simulated_WhatsApp",
+        "contribution": -0.06715856091358537
+      },
+      {
+        "feature": "categorical__food_insecurity_category_self_reported_simulated_none",
+        "contribution": -0.04984479711694733
+      },
+      {
+        "feature": "numeric__waist_circumference_cm",
+        "contribution": -0.04945601613902663
+      },
+      {
+        "feature": "categorical__age_band_18_39",
+        "contribution": -0.04693713414238622
+      }
+    ]
+  },
+  "ebm": {
+    "global": [
+      {
+        "feature": "categorical__reported_access_barrier_none_reported",
+        "importance": 0.2477649886166191
+      },
+      {
+        "feature": "categorical__outreach_consent_status_opted_out",
+        "importance": 0.19076091477074889
+      },
+      {
+        "feature": "categorical__outreach_consent_status_opted_in",
+        "importance": 0.17629290092246416
+      },
+      {
+        "feature": "categorical__outreach_consent_status_not_yet_asked",
+        "importance": 0.07027670464266858
+      },
+      {
+        "feature": "categorical__reported_access_barrier_time_work",
+        "importance": 0.06541842725862233
+      },
+      {
+        "feature": "categorical__reported_access_barrier_cost",
+        "importance": 0.05717696539849998
+      },
+      {
+        "feature": "categorical__settlement_type_simulated_remote",
+        "importance": 0.044964220679675086
+      },
+      {
+        "feature": "categorical__reported_access_barrier_transport",
+        "importance": 0.02717015142290591
+      },
+      {
+        "feature": "categorical__reported_access_barrier_appointment_availability",
+        "importance": 0.02601665415013772
+      },
+      {
+        "feature": "categorical__reported_access_barrier_language",
+        "importance": 0.021950980060293255
+      },
+      {
+        "feature": "categorical__settlement_type_simulated_suburban",
+        "importance": 0.01887606011773445
+      },
+      {
+        "feature": "categorical__settlement_type_simulated_urban",
+        "importance": 0.017942841171563598
+      },
+      {
+        "feature": "numeric__first_degree_cardiovascular_disease",
+        "importance": 0.013476888975220076
+      },
+      {
+        "feature": "numeric__first_degree_hypertension",
+        "importance": 0.011187158639698222
+      },
+      {
+        "feature": "numeric__missingindicator_hemoglobin_g_dl_if_measured",
+        "importance": 0.011020301824352331
+      },
+      {
+        "feature": "numeric__caregiver_available",
+        "importance": 0.010192340107505022
+      },
+      {
+        "feature": "categorical__nationality_group_simulated_UAE",
+        "importance": 0.009445633164541507
+      },
+      {
+        "feature": "numeric__first_degree_diabetes",
+        "importance": 0.00921107174314305
+      },
+      {
+        "feature": "numeric__physical_activity_minutes_week_simulated",
+        "importance": 0.008489058719664794
+      },
+      {
+        "feature": "numeric__estimated_energy_kcal_day",
+        "importance": 0.008342121721106583
+      },
+      {
+        "feature": "categorical__food_pattern_self_reported_simulated_Gulf_traditional",
+        "importance": 0.007557979821847147
+      },
+      {
+        "feature": "categorical__nationality_group_simulated_MENA_non_UAE",
+        "importance": 0.006972903033557731
+      },
+      {
+        "feature": "categorical__outreach_channel_simulated_Email",
+        "importance": 0.006809268148463937
+      },
+      {
+        "feature": "categorical__preferred_contact_channel_Email",
+        "importance": 0.0068027588954403
+      },
+      {
+        "feature": "numeric__heat_exposure_index_0_1_simulated",
+        "importance": 0.006635331187307121
+      },
+      {
+        "feature": "numeric__estimated_vitamin_c_mg_day",
+        "importance": 0.0066197069937546545
+      },
+      {
+        "feature": "numeric__missingindicator_diastolic_bp_mmHg_if_measured",
+        "importance": 0.006450493050860666
+      },
+      {
+        "feature": "numeric__missingindicator_systolic_bp_mmHg_if_measured",
+        "importance": 0.006449768972350178
+      },
+      {
+        "feature": "categorical__food_pattern_self_reported_simulated_Mixed",
+        "importance": 0.0063842823035950525
+      },
+      {
+        "feature": "numeric__data_completeness_score_simulated",
+        "importance": 0.006105379354454376
+      }
+    ],
+    "local_example": [
+      {
+        "feature": "categorical__outreach_consent_status_opted_out",
+        "contribution": -2.3008745170471863
+      },
+      {
+        "feature": "categorical__outreach_consent_status_opted_in",
+        "contribution": -0.5233410469734496
+      },
+      {
+        "feature": "categorical__reported_access_barrier_cost",
+        "contribution": -0.4079063614974692
+      },
+      {
+        "feature": "categorical__reported_access_barrier_none_reported",
+        "contribution": -0.29327716514754526
+      },
+      {
+        "feature": "categorical__outreach_consent_status_not_yet_asked",
+        "contribution": 0.04024902098920267
+      },
+      {
+        "feature": "categorical__reported_access_barrier_time_work",
+        "contribution": 0.03754366774558576
+      },
+      {
+        "feature": "categorical__settlement_type_simulated_suburban",
+        "contribution": 0.03289469605296791
+      },
+      {
+        "feature": "categorical__nationality_group_simulated_UAE",
+        "contribution": 0.02659356904905437
+      },
+      {
+        "feature": "categorical__settlement_type_simulated_urban",
+        "contribution": -0.025826914265189644
+      },
+      {
+        "feature": "categorical__settlement_type_simulated_remote",
+        "contribution": 0.023928610165078697
+      }
+    ]
+  }
+}

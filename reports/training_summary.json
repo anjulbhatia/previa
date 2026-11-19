@@ -1,0 +1,1166 @@
+{
+  "active_model": "logistic_regression",
+  "target": "screening_completed_after_invitation_simulated",
+  "models": {
+    "logistic_regression": {
+      "test": {
+        "n": 8607,
+        "positive_rate": 0.5641919367956315,
+        "threshold": 0.5,
+        "roc_auc": 0.6744086804748827,
+        "pr_auc": 0.6821208918862876,
+        "brier_score": 0.21760978787797106,
+        "precision": 0.6484093145293539,
+        "recall": 0.8142504118616145,
+        "f1": 0.7219280628081066,
+        "accuracy": 0.6461020099918671,
+        "confusion_matrix": [
+          [
+            1607,
+            2144
+          ],
+          [
+            902,
+            3954
+          ]
+        ],
+        "calibration_error": 0.011446975055268904,
+        "top_k": [
+          {
+            "k": 861,
+            "fraction": 0.1,
+            "precision_at_k": 0.6771196283391405,
+            "recall_at_k": 0.12005766062602966
+          },
+          {
+            "k": 1722,
+            "fraction": 0.2,
+            "precision_at_k": 0.6951219512195121,
+            "recall_at_k": 0.246499176276771
+          }
+        ],
+        "deciles": [
+          {
+            "decile": 1,
+            "n": 861,
+            "mean_predicted": 0.1870961973949213,
+            "actual_rate": 0.1765389082462253
+          },
+          {
+            "decile": 2,
+            "n": 861,
+            "mean_predicted": 0.4349465891753931,
+            "actual_rate": 0.4355400696864111
+          },
+          {
+            "decile": 3,
+            "n": 860,
+            "mean_predicted": 0.4859347049372243,
+            "actual_rate": 0.4813953488372093
+          },
+          {
+            "decile": 4,
+            "n": 861,
+            "mean_predicted": 0.5171732294120364,
+            "actual_rate": 0.5087108013937283
+          },
+          {
+            "decile": 5,
+            "n": 861,
+            "mean_predicted": 0.548522034893463,
+            "actual_rate": 0.5412311265969802
+          },
+          {
+            "decile": 6,
+            "n": 860,
+            "mean_predicted": 0.6338242357744471,
+            "actual_rate": 0.6744186046511628
+          },
+          {
+            "decile": 7,
+            "n": 861,
+            "mean_predicted": 0.6902951237710288,
+            "actual_rate": 0.7038327526132404
+          },
+          {
+            "decile": 8,
+            "n": 860,
+            "mean_predicted": 0.7035142971517626,
+            "actual_rate": 0.7302325581395349
+          },
+          {
+            "decile": 9,
+            "n": 861,
+            "mean_predicted": 0.7151169704483713,
+            "actual_rate": 0.7131242740998839
+          },
+          {
+            "decile": 10,
+            "n": 861,
+            "mean_predicted": 0.7319690857252207,
+            "actual_rate": 0.6771196283391405
+          }
+        ],
+        "calibration_curve": [
+          {
+            "mean_predicted": 0.1870961973949214,
+            "actual_rate": 0.1765389082462253
+          },
+          {
+            "mean_predicted": 0.43494658917539286,
+            "actual_rate": 0.4355400696864111
+          },
+          {
+            "mean_predicted": 0.4859347049372241,
+            "actual_rate": 0.4813953488372093
+          },
+          {
+            "mean_predicted": 0.5171732294120363,
+            "actual_rate": 0.5087108013937283
+          },
+          {
+            "mean_predicted": 0.548522034893464,
+            "actual_rate": 0.5412311265969802
+          },
+          {
+            "mean_predicted": 0.6338242357744462,
+            "actual_rate": 0.6744186046511628
+          },
+          {
+            "mean_predicted": 0.6902951237710281,
+            "actual_rate": 0.7038327526132404
+          },
+          {
+            "mean_predicted": 0.7035142971517624,
+            "actual_rate": 0.7302325581395349
+          },
+          {
+            "mean_predicted": 0.7151169704483709,
+            "actual_rate": 0.7131242740998839
+          },
+          {
+            "mean_predicted": 0.7319690857252216,
+            "actual_rate": 0.6771196283391405
+          }
+        ]
+      },
+      "validation": {
+        "n": 8607,
+        "positive_rate": 0.5640757522946439,
+        "threshold": 0.5,
+        "roc_auc": 0.6878837019844136,
+        "pr_auc": 0.696452838097846,
+        "brier_score": 0.21529624163323438,
+        "precision": 0.6544105523495466,
+        "recall": 0.8175077239958806,
+        "f1": 0.7269230769230769,
+        "accuracy": 0.6535378180550715,
+        "confusion_matrix": [
+          [
+            1656,
+            2096
+          ],
+          [
+            886,
+            3969
+          ]
+        ],
+        "calibration_error": 0.011537801506987817,
+        "top_k": [
+          {
+            "k": 861,
+            "fraction": 0.1,
+            "precision_at_k": 0.7282229965156795,
+            "recall_at_k": 0.12914521112255406
+          },
+          {
+            "k": 1722,
+            "fraction": 0.2,
+            "precision_at_k": 0.7317073170731707,
+            "recall_at_k": 0.25952626158599384
+          }
+        ],
+        "deciles": [
+          {
+            "decile": 1,
+            "n": 861,
+            "mean_predicted": 0.18445118217164788,
+            "actual_rate": 0.17305458768873402
+          },
+          {
+            "decile": 2,
+            "n": 861,
+            "mean_predicted": 0.43243463901567897,
+            "actual_rate": 0.42392566782810687
+          },
+          {
+            "decile": 3,
+            "n": 860,
+            "mean_predicted": 0.48508904773121464,
+            "actual_rate": 0.45465116279069767
+          },
+          {
+            "decile": 4,
+            "n": 861,
+            "mean_predicted": 0.5166384632613447,
+            "actual_rate": 0.5098722415795587
+          },
+          {
+            "decile": 5,
+            "n": 861,
+            "mean_predicted": 0.5475004513608411,
+            "actual_rate": 0.578397212543554
+          },
+          {
+            "decile": 6,
+            "n": 860,
+            "mean_predicted": 0.6248009932752157,
+            "actual_rate": 0.5953488372093023
+          },
+          {
+            "decile": 7,
+            "n": 861,
+            "mean_predicted": 0.6896107531513145,
+            "actual_rate": 0.7200929152148664
+          },
+          {
+            "decile": 8,
+            "n": 860,
+            "mean_predicted": 0.7034639808547113,
+            "actual_rate": 0.7220930232558139
+          },
+          {
+            "decile": 9,
+            "n": 861,
+            "mean_predicted": 0.7149785353887644,
+            "actual_rate": 0.735191637630662
+          },
+          {
+            "decile": 10,
+            "n": 861,
+            "mean_predicted": 0.7311408617416788,
+            "actual_rate": 0.7282229965156795
+          }
+        ],
+        "calibration_curve": [
+          {
+            "mean_predicted": 0.18445118217164788,
+            "actual_rate": 0.17305458768873402
+          },
+          {
+            "mean_predicted": 0.43243463901567913,
+            "actual_rate": 0.42392566782810687
+          },
+          {
+            "mean_predicted": 0.4850890477312147,
+            "actual_rate": 0.45465116279069767
+          },
+          {
+            "mean_predicted": 0.5166384632613443,
+            "actual_rate": 0.5098722415795587
+          },
+          {
+            "mean_predicted": 0.5475004513608408,
+            "actual_rate": 0.578397212543554
+          },
+          {
+            "mean_predicted": 0.6248009932752155,
+            "actual_rate": 0.5953488372093023
+          },
+          {
+            "mean_predicted": 0.6896107531513145,
+            "actual_rate": 0.7200929152148664
+          },
+          {
+            "mean_predicted": 0.7034639808547112,
+            "actual_rate": 0.7220930232558139
+          },
+          {
+            "mean_predicted": 0.714978535388765,
+            "actual_rate": 0.735191637630662
+          },
+          {
+            "mean_predicted": 0.7311408617416786,
+            "actual_rate": 0.7282229965156795
+          }
+        ]
+      }
+    },
+    "ebm": {
+      "test": {
+        "n": 8607,
+        "positive_rate": 0.5641919367956315,
+        "threshold": 0.5,
+        "roc_auc": 0.676843066999816,
+        "pr_auc": 0.6860616108856056,
+        "brier_score": 0.21748759385887254,
+        "precision": 0.6460205391527599,
+        "recall": 0.8290774299835255,
+        "f1": 0.7261904761904762,
+        "accuracy": 0.6472638550017428,
+        "confusion_matrix": [
+          [
+            1545,
+            2206
+          ],
+          [
+            830,
+            4026
+          ]
+        ],
+        "calibration_error": 0.012515389506107064,
+        "top_k": [
+          {
+            "k": 861,
+            "fraction": 0.1,
+            "precision_at_k": 0.7177700348432056,
+            "recall_at_k": 0.1272652388797364
+          },
+          {
+            "k": 1722,
+            "fraction": 0.2,
+            "precision_at_k": 0.7137049941927991,
+            "recall_at_k": 0.25308896210873144
+          }
+        ],
+        "deciles": [
+          {
+            "decile": 1,
+            "n": 861,
+            "mean_predicted": 0.19994965935977763,
+            "actual_rate": 0.1800232288037166
+          },
+          {
+            "decile": 2,
+            "n": 861,
+            "mean_predicted": 0.45111322789488684,
+            "actual_rate": 0.4250871080139373
+          },
+          {
+            "decile": 3,
+            "n": 860,
+            "mean_predicted": 0.49247129642034837,
+            "actual_rate": 0.47093023255813954
+          },
+          {
+            "decile": 4,
+            "n": 861,
+            "mean_predicted": 0.5195419039992036,
+            "actual_rate": 0.5331010452961672
+          },
+          {
+            "decile": 5,
+            "n": 861,
+            "mean_predicted": 0.5441911379237043,
+            "actual_rate": 0.5342624854819977
+          },
+          {
+            "decile": 6,
+            "n": 860,
+            "mean_predicted": 0.6349964156131775,
+            "actual_rate": 0.6767441860465117
+          },
+          {
+            "decile": 7,
+            "n": 861,
+            "mean_predicted": 0.6865256048972069,
+            "actual_rate": 0.7142857142857143
+          },
+          {
+            "decile": 8,
+            "n": 860,
+            "mean_predicted": 0.695742819213242,
+            "actual_rate": 0.6802325581395349
+          },
+          {
+            "decile": 9,
+            "n": 861,
+            "mean_predicted": 0.7039055797306273,
+            "actual_rate": 0.7096399535423926
+          },
+          {
+            "decile": 10,
+            "n": 861,
+            "mean_predicted": 0.7166541630642693,
+            "actual_rate": 0.7177700348432056
+          }
+        ],
+        "calibration_curve": [
+          {
+            "mean_predicted": 0.19994965935977774,
+            "actual_rate": 0.1800232288037166
+          },
+          {
+            "mean_predicted": 0.45111322789488695,
+            "actual_rate": 0.4250871080139373
+          },
+          {
+            "mean_predicted": 0.4924712964203491,
+            "actual_rate": 0.47093023255813954
+          },
+          {
+            "mean_predicted": 0.519541903999204,
+            "actual_rate": 0.5331010452961672
+          },
+          {
+            "mean_predicted": 0.5441911379237037,
+            "actual_rate": 0.5342624854819977
+          },
+          {
+            "mean_predicted": 0.6349964156131781,
+            "actual_rate": 0.6767441860465117
+          },
+          {
+            "mean_predicted": 0.6865256048972069,
+            "actual_rate": 0.7142857142857143
+          },
+          {
+            "mean_predicted": 0.6957428192132425,
+            "actual_rate": 0.6802325581395349
+          },
+          {
+            "mean_predicted": 0.7039055797306261,
+            "actual_rate": 0.7096399535423926
+          },
+          {
+            "mean_predicted": 0.7166541630642691,
+            "actual_rate": 0.7177700348432056
+          }
+        ]
+      },
+      "validation": {
+        "n": 8607,
+        "positive_rate": 0.5640757522946439,
+        "threshold": 0.5,
+        "roc_auc": 0.6869305817535831,
+        "pr_auc": 0.6946816262140497,
+        "brier_score": 0.21565285263872996,
+        "precision": 0.648290188558645,
+        "recall": 0.8356333676622039,
+        "f1": 0.7301358769009269,
+        "accuracy": 0.6515626815382828,
+        "confusion_matrix": [
+          [
+            1551,
+            2201
+          ],
+          [
+            798,
+            4057
+          ]
+        ],
+        "calibration_error": 0.016516803710882405,
+        "top_k": [
+          {
+            "k": 861,
+            "fraction": 0.1,
+            "precision_at_k": 0.7166085946573751,
+            "recall_at_k": 0.1270854788877446
+          },
+          {
+            "k": 1722,
+            "fraction": 0.2,
+            "precision_at_k": 0.727061556329849,
+            "recall_at_k": 0.25787847579814627
+          }
+        ],
+        "deciles": [
+          {
+            "decile": 1,
+            "n": 861,
+            "mean_predicted": 0.19782222190077933,
+            "actual_rate": 0.1672473867595819
+          },
+          {
+            "decile": 2,
+            "n": 861,
+            "mean_predicted": 0.4483736016361494,
+            "actual_rate": 0.44018583042973286
+          },
+          {
+            "decile": 3,
+            "n": 860,
+            "mean_predicted": 0.49245698493593787,
+            "actual_rate": 0.45813953488372094
+          },
+          {
+            "decile": 4,
+            "n": 861,
+            "mean_predicted": 0.5194273007031368,
+            "actual_rate": 0.4994192799070848
+          },
+          {
+            "decile": 5,
+            "n": 861,
+            "mean_predicted": 0.5427206119544326,
+            "actual_rate": 0.554006968641115
+          },
+          {
+            "decile": 6,
+            "n": 860,
+            "mean_predicted": 0.6262214169214662,
+            "actual_rate": 0.6290697674418605
+          },
+          {
+            "decile": 7,
+            "n": 861,
+            "mean_predicted": 0.6862925595919569,
+            "actual_rate": 0.7166085946573751
+          },
+          {
+            "decile": 8,
+            "n": 860,
+            "mean_predicted": 0.6957827862612251,
+            "actual_rate": 0.7220930232558139
+          },
+          {
+            "decile": 9,
+            "n": 861,
+            "mean_predicted": 0.7037921014628862,
+            "actual_rate": 0.7375145180023229
+          },
+          {
+            "decile": 10,
+            "n": 861,
+            "mean_predicted": 0.7163862485774436,
+            "actual_rate": 0.7166085946573751
+          }
+        ],
+        "calibration_curve": [
+          {
+            "mean_predicted": 0.19782222190077928,
+            "actual_rate": 0.1672473867595819
+          },
+          {
+            "mean_predicted": 0.4483736016361495,
+            "actual_rate": 0.44018583042973286
+          },
+          {
+            "mean_predicted": 0.49245698493593865,
+            "actual_rate": 0.45813953488372094
+          },
+          {
+            "mean_predicted": 0.5194273007031374,
+            "actual_rate": 0.4994192799070848
+          },
+          {
+            "mean_predicted": 0.5427206119544332,
+            "actual_rate": 0.554006968641115
+          },
+          {
+            "mean_predicted": 0.6262214169214657,
+            "actual_rate": 0.6290697674418605
+          },
+          {
+            "mean_predicted": 0.6862925595919569,
+            "actual_rate": 0.7166085946573751
+          },
+          {
+            "mean_predicted": 0.6957827862612254,
+            "actual_rate": 0.7220930232558139
+          },
+          {
+            "mean_predicted": 0.7037921014628856,
+            "actual_rate": 0.7375145180023229
+          },
+          {
+            "mean_predicted": 0.7163862485774437,
+            "actual_rate": 0.7166085946573751
+          }
+        ]
+      }
+    }
+  },
+  "artifacts": {
+    "logistic_regression": {
+      "model_name": "logistic_regression",
+      "model_version": "0.1.0",
+      "training_date_utc": "2026-11-21T07:45:09.442947+00:00",
+      "target": "screening_completed_after_invitation_simulated",
+      "target_definition": "Simulated completion of screening after an invitation, among people who were invited. Not a real clinical or behavioural outcome.",
+      "feature_set_version": "v1",
+      "training_rows": 40165,
+      "metrics": {
+        "validation": {
+          "n": 8607,
+          "positive_rate": 0.5640757522946439,
+          "threshold": 0.5,
+          "roc_auc": 0.6878837019844136,
+          "pr_auc": 0.696452838097846,
+          "brier_score": 0.21529624163323438,
+          "precision": 0.6544105523495466,
+          "recall": 0.8175077239958806,
+          "f1": 0.7269230769230769,
+          "accuracy": 0.6535378180550715,
+          "confusion_matrix": [
+            [
+              1656,
+              2096
+            ],
+            [
+              886,
+              3969
+            ]
+          ],
+          "calibration_error": 0.011537801506987817,
+          "top_k": [
+            {
+              "k": 861,
+              "fraction": 0.1,
+              "precision_at_k": 0.7282229965156795,
+              "recall_at_k": 0.12914521112255406
+            },
+            {
+              "k": 1722,
+              "fraction": 0.2,
+              "precision_at_k": 0.7317073170731707,
+              "recall_at_k": 0.25952626158599384
+            }
+          ],
+          "deciles": [
+            {
+              "decile": 1,
+              "n": 861,
+              "mean_predicted": 0.18445118217164788,
+              "actual_rate": 0.17305458768873402
+            },
+            {
+              "decile": 2,
+              "n": 861,
+              "mean_predicted": 0.43243463901567897,
+              "actual_rate": 0.42392566782810687
+            },
+            {
+              "decile": 3,
+              "n": 860,
+              "mean_predicted": 0.48508904773121464,
+              "actual_rate": 0.45465116279069767
+            },
+            {
+              "decile": 4,
+              "n": 861,
+              "mean_predicted": 0.5166384632613447,
+              "actual_rate": 0.5098722415795587
+            },
+            {
+              "decile": 5,
+              "n": 861,
+              "mean_predicted": 0.5475004513608411,
+              "actual_rate": 0.578397212543554
+            },
+            {
+              "decile": 6,
+              "n": 860,
+              "mean_predicted": 0.6248009932752157,
+              "actual_rate": 0.5953488372093023
+            },
+            {
+              "decile": 7,
+              "n": 861,
+              "mean_predicted": 0.6896107531513145,
+              "actual_rate": 0.7200929152148664
+            },
+            {
+              "decile": 8,
+              "n": 860,
+              "mean_predicted": 0.7034639808547113,
+              "actual_rate": 0.7220930232558139
+            },
+            {
+              "decile": 9,
+              "n": 861,
+              "mean_predicted": 0.7149785353887644,
+              "actual_rate": 0.735191637630662
+            },
+            {
+              "decile": 10,
+              "n": 861,
+              "mean_predicted": 0.7311408617416788,
+              "actual_rate": 0.7282229965156795
+            }
+          ],
+          "calibration_curve": [
+            {
+              "mean_predicted": 0.18445118217164788,
+              "actual_rate": 0.17305458768873402
+            },
+            {
+              "mean_predicted": 0.43243463901567913,
+              "actual_rate": 0.42392566782810687
+            },
+            {
+              "mean_predicted": 0.4850890477312147,
+              "actual_rate": 0.45465116279069767
+            },
+            {
+              "mean_predicted": 0.5166384632613443,
+              "actual_rate": 0.5098722415795587
+            },
+            {
+              "mean_predicted": 0.5475004513608408,
+              "actual_rate": 0.578397212543554
+            },
+            {
+              "mean_predicted": 0.6248009932752155,
+              "actual_rate": 0.5953488372093023
+            },
+            {
+              "mean_predicted": 0.6896107531513145,
+              "actual_rate": 0.7200929152148664
+            },
+            {
+              "mean_predicted": 0.7034639808547112,
+              "actual_rate": 0.7220930232558139
+            },
+            {
+              "mean_predicted": 0.714978535388765,
+              "actual_rate": 0.735191637630662
+            },
+            {
+              "mean_predicted": 0.7311408617416786,
+              "actual_rate": 0.7282229965156795
+            }
+          ]
+        },
+        "test": {
+          "n": 8607,
+          "positive_rate": 0.5641919367956315,
+          "threshold": 0.5,
+          "roc_auc": 0.6744086804748827,
+          "pr_auc": 0.6821208918862876,
+          "brier_score": 0.21760978787797106,
+          "precision": 0.6484093145293539,
+          "recall": 0.8142504118616145,
+          "f1": 0.7219280628081066,
+          "accuracy": 0.6461020099918671,
+          "confusion_matrix": [
+            [
+              1607,
+              2144
+            ],
+            [
+              902,
+              3954
+            ]
+          ],
+          "calibration_error": 0.011446975055268904,
+          "top_k": [
+            {
+              "k": 861,
+              "fraction": 0.1,
+              "precision_at_k": 0.6771196283391405,
+              "recall_at_k": 0.12005766062602966
+            },
+            {
+              "k": 1722,
+              "fraction": 0.2,
+              "precision_at_k": 0.6951219512195121,
+              "recall_at_k": 0.246499176276771
+            }
+          ],
+          "deciles": [
+            {
+              "decile": 1,
+              "n": 861,
+              "mean_predicted": 0.1870961973949213,
+              "actual_rate": 0.1765389082462253
+            },
+            {
+              "decile": 2,
+              "n": 861,
+              "mean_predicted": 0.4349465891753931,
+              "actual_rate": 0.4355400696864111
+            },
+            {
+              "decile": 3,
+              "n": 860,
+              "mean_predicted": 0.4859347049372243,
+              "actual_rate": 0.4813953488372093
+            },
+            {
+              "decile": 4,
+              "n": 861,
+              "mean_predicted": 0.5171732294120364,
+              "actual_rate": 0.5087108013937283
+            },
+            {
+              "decile": 5,
+              "n": 861,
+              "mean_predicted": 0.548522034893463,
+              "actual_rate": 0.5412311265969802
+            },
+            {
+              "decile": 6,
+              "n": 860,
+              "mean_predicted": 0.6338242357744471,
+              "actual_rate": 0.6744186046511628
+            },
+            {
+              "decile": 7,
+              "n": 861,
+              "mean_predicted": 0.6902951237710288,
+              "actual_rate": 0.7038327526132404
+            },
+            {
+              "decile": 8,
+              "n": 860,
+              "mean_predicted": 0.7035142971517626,
+              "actual_rate": 0.7302325581395349
+            },
+            {
+              "decile": 9,
+              "n": 861,
+              "mean_predicted": 0.7151169704483713,
+              "actual_rate": 0.7131242740998839
+            },
+            {
+              "decile": 10,
+              "n": 861,
+              "mean_predicted": 0.7319690857252207,
+              "actual_rate": 0.6771196283391405
+            }
+          ],
+          "calibration_curve": [
+            {
+              "mean_predicted": 0.1870961973949214,
+              "actual_rate": 0.1765389082462253
+            },
+            {
+              "mean_predicted": 0.43494658917539286,
+              "actual_rate": 0.4355400696864111
+            },
+            {
+              "mean_predicted": 0.4859347049372241,
+              "actual_rate": 0.4813953488372093
+            },
+            {
+              "mean_predicted": 0.5171732294120363,
+              "actual_rate": 0.5087108013937283
+            },
+            {
+              "mean_predicted": 0.548522034893464,
+              "actual_rate": 0.5412311265969802
+            },
+            {
+              "mean_predicted": 0.6338242357744462,
+              "actual_rate": 0.6744186046511628
+            },
+            {
+              "mean_predicted": 0.6902951237710281,
+              "actual_rate": 0.7038327526132404
+            },
+            {
+              "mean_predicted": 0.7035142971517624,
+              "actual_rate": 0.7302325581395349
+            },
+            {
+              "mean_predicted": 0.7151169704483709,
+              "actual_rate": 0.7131242740998839
+            },
+            {
+              "mean_predicted": 0.7319690857252216,
+              "actual_rate": 0.6771196283391405
+            }
+          ]
+        }
+      },
+      "active_model": true,
+      "synthetic_data_warning": "All data and outcomes are synthetic. Metrics describe simulation behaviour only and must not be read as clinical validity."
+    },
+    "ebm": {
+      "model_name": "ebm",
+      "model_version": "0.1.0",
+      "training_date_utc": "2026-11-21T07:45:09.583676+00:00",
+      "target": "screening_completed_after_invitation_simulated",
+      "target_definition": "Simulated completion of screening after an invitation, among people who were invited. Not a real clinical or behavioural outcome.",
+      "feature_set_version": "v1",
+      "training_rows": 40165,
+      "metrics": {
+        "validation": {
+          "n": 8607,
+          "positive_rate": 0.5640757522946439,
+          "threshold": 0.5,
+          "roc_auc": 0.6869305817535831,
+          "pr_auc": 0.6946816262140497,
+          "brier_score": 0.21565285263872996,
+          "precision": 0.648290188558645,
+          "recall": 0.8356333676622039,
+          "f1": 0.7301358769009269,
+          "accuracy": 0.6515626815382828,
+          "confusion_matrix": [
+            [
+              1551,
+              2201
+            ],
+            [
+              798,
+              4057
+            ]
+          ],
+          "calibration_error": 0.016516803710882405,
+          "top_k": [
+            {
+              "k": 861,
+              "fraction": 0.1,
+              "precision_at_k": 0.7166085946573751,
+              "recall_at_k": 0.1270854788877446
+            },
+            {
+              "k": 1722,
+              "fraction": 0.2,
+              "precision_at_k": 0.727061556329849,
+              "recall_at_k": 0.25787847579814627
+            }
+          ],
+          "deciles": [
+            {
+              "decile": 1,
+              "n": 861,
+              "mean_predicted": 0.19782222190077933,
+              "actual_rate": 0.1672473867595819
+            },
+            {
+              "decile": 2,
+              "n": 861,
+              "mean_predicted": 0.4483736016361494,
+              "actual_rate": 0.44018583042973286
+            },
+            {
+              "decile": 3,
+              "n": 860,
+              "mean_predicted": 0.49245698493593787,
+              "actual_rate": 0.45813953488372094
+            },
+            {
+              "decile": 4,
+              "n": 861,
+              "mean_predicted": 0.5194273007031368,
+              "actual_rate": 0.4994192799070848
+            },
+            {
+              "decile": 5,
+              "n": 861,
+              "mean_predicted": 0.5427206119544326,
+              "actual_rate": 0.554006968641115
+            },
+            {
+              "decile": 6,
+              "n": 860,
+              "mean_predicted": 0.6262214169214662,
+              "actual_rate": 0.6290697674418605
+            },
+            {
+              "decile": 7,
+              "n": 861,
+              "mean_predicted": 0.6862925595919569,
+              "actual_rate": 0.7166085946573751
+            },
+            {
+              "decile": 8,
+              "n": 860,
+              "mean_predicted": 0.6957827862612251,
+              "actual_rate": 0.7220930232558139
+            },
+            {
+              "decile": 9,
+              "n": 861,
+              "mean_predicted": 0.7037921014628862,
+              "actual_rate": 0.7375145180023229
+            },
+            {
+              "decile": 10,
+              "n": 861,
+              "mean_predicted": 0.7163862485774436,
+              "actual_rate": 0.7166085946573751
+            }
+          ],
+          "calibration_curve": [
+            {
+              "mean_predicted": 0.19782222190077928,
+              "actual_rate": 0.1672473867595819
+            },
+            {
+              "mean_predicted": 0.4483736016361495,
+              "actual_rate": 0.44018583042973286
+            },
+            {
+              "mean_predicted": 0.49245698493593865,
+              "actual_rate": 0.45813953488372094
+            },
+            {
+              "mean_predicted": 0.5194273007031374,
+              "actual_rate": 0.4994192799070848
+            },
+            {
+              "mean_predicted": 0.5427206119544332,
+              "actual_rate": 0.554006968641115
+            },
+            {
+              "mean_predicted": 0.6262214169214657,
+              "actual_rate": 0.6290697674418605
+            },
+            {
+              "mean_predicted": 0.6862925595919569,
+              "actual_rate": 0.7166085946573751
+            },
+            {
+              "mean_predicted": 0.6957827862612254,
+              "actual_rate": 0.7220930232558139
+            },
+            {
+              "mean_predicted": 0.7037921014628856,
+              "actual_rate": 0.7375145180023229
+            },
+            {
+              "mean_predicted": 0.7163862485774437,
+              "actual_rate": 0.7166085946573751
+            }
+          ]
+        },
+        "test": {
+          "n": 8607,
+          "positive_rate": 0.5641919367956315,
+          "threshold": 0.5,
+          "roc_auc": 0.676843066999816,
+          "pr_auc": 0.6860616108856056,
+          "brier_score": 0.21748759385887254,
+          "precision": 0.6460205391527599,
+          "recall": 0.8290774299835255,
+          "f1": 0.7261904761904762,
+          "accuracy": 0.6472638550017428,
+          "confusion_matrix": [
+            [
+              1545,
+              2206
+            ],
+            [
+              830,
+              4026
+            ]
+          ],
+          "calibration_error": 0.012515389506107064,
+          "top_k": [
+            {
+              "k": 861,
+              "fraction": 0.1,
+              "precision_at_k": 0.7177700348432056,
+              "recall_at_k": 0.1272652388797364
+            },
+            {
+              "k": 1722,
+              "fraction": 0.2,
+              "precision_at_k": 0.7137049941927991,
+              "recall_at_k": 0.25308896210873144
+            }
+          ],
+          "deciles": [
+            {
+              "decile": 1,
+              "n": 861,
+              "mean_predicted": 0.19994965935977763,
+              "actual_rate": 0.1800232288037166
+            },
+            {
+              "decile": 2,
+              "n": 861,
+              "mean_predicted": 0.45111322789488684,
+              "actual_rate": 0.4250871080139373
+            },
+            {
+              "decile": 3,
+              "n": 860,
+              "mean_predicted": 0.49247129642034837,
+              "actual_rate": 0.47093023255813954
+            },
+            {
+              "decile": 4,
+              "n": 861,
+              "mean_predicted": 0.5195419039992036,
+              "actual_rate": 0.5331010452961672
+            },
+            {
+              "decile": 5,
+              "n": 861,
+              "mean_predicted": 0.5441911379237043,
+              "actual_rate": 0.5342624854819977
+            },
+            {
+              "decile": 6,
+              "n": 860,
+              "mean_predicted": 0.6349964156131775,
+              "actual_rate": 0.6767441860465117
+            },
+            {
+              "decile": 7,
+              "n": 861,
+              "mean_predicted": 0.6865256048972069,
+              "actual_rate": 0.7142857142857143
+            },
+            {
+              "decile": 8,
+              "n": 860,
+              "mean_predicted": 0.695742819213242,
+              "actual_rate": 0.6802325581395349
+            },
+            {
+              "decile": 9,
+              "n": 861,
+              "mean_predicted": 0.7039055797306273,
+              "actual_rate": 0.7096399535423926
+            },
+            {
+              "decile": 10,
+              "n": 861,
+              "mean_predicted": 0.7166541630642693,
+              "actual_rate": 0.7177700348432056
+            }
+          ],
+          "calibration_curve": [
+            {
+              "mean_predicted": 0.19994965935977774,
+              "actual_rate": 0.1800232288037166
+            },
+            {
+              "mean_predicted": 0.45111322789488695,
+              "actual_rate": 0.4250871080139373
+            },
+            {
+              "mean_predicted": 0.4924712964203491,
+              "actual_rate": 0.47093023255813954
+            },
+            {
+              "mean_predicted": 0.519541903999204,
+              "actual_rate": 0.5331010452961672
+            },
+            {
+              "mean_predicted": 0.5441911379237037,
+              "actual_rate": 0.5342624854819977
+            },
+            {
+              "mean_predicted": 0.6349964156131781,
+              "actual_rate": 0.6767441860465117
+            },
+            {
+              "mean_predicted": 0.6865256048972069,
+              "actual_rate": 0.7142857142857143
+            },
+            {
+              "mean_predicted": 0.6957428192132425,
+              "actual_rate": 0.6802325581395349
+            },
+            {
+              "mean_predicted": 0.7039055797306261,
+              "actual_rate": 0.7096399535423926
+            },
+            {
+              "mean_predicted": 0.7166541630642691,
+              "actual_rate": 0.7177700348432056
+            }
+          ]
+        }
+      },
+      "active_model": false,
+      "synthetic_data_warning": "All data and outcomes are synthetic. Metrics describe simulation behaviour only and must not be read as clinical validity."
+    }
+  }
+}
